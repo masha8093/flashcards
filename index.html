@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="在手機上練習英文單字與句型。資料存在這台裝置，可離線複習。">
+  <meta name="theme-color" content="#146b4a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="字卡">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>字卡 — 英文單字與句型</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <style>
+    :root {
+      --bg: #f3ecdf;
+      --paper: #fffdf8;
+      --ink: #1c1915;
+      --muted: #5e564c;
+      --line: #e3d5c2;
+      --link: #146b4a;
+      --btn: #146b4a;
+      --on-btn: #f7fffb;
+      --gold: #8a4d1c;
+      --gold-btn: #8a4d1c;
+      --sea: #1e3f5c;
+      --soft: #e7f2eb;
+      --gold-soft: #f8ecdf;
+      --sea-soft: #e7eef5;
+      --danger: #8d2e2e;
+      --danger-soft: #f8e7e2;
+      --shadow: 0 12px 32px rgba(60, 40, 10, 0.08);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111714;
+        --paper: #1b2420;
+        --ink: #f4efe6;
+        --muted: #c4beb4;
+        --line: #334038;
+        --link: #9ee0c4;
+        --btn: #1c7a52;
+        --on-btn: #f7fffb;
+        --gold: #f0bc8a;
+        --gold-btn: #a8642e;
+        --sea: #b7d0e6;
+        --soft: #1a332a;
+        --gold-soft: #33261c;
+        --sea-soft: #1b2833;
+        --danger: #ffb4aa;
+        --danger-soft: #3a221f;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; }
+    html {
+      scroll-padding-top: calc(76px + env(safe-area-inset-top));
+      scroll-padding-bottom: calc(128px + env(safe-area-inset-bottom));
+    }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 420px at 0% -10%, rgba(255, 250, 241, 0.9) 0%, transparent 55%),
+        radial-gradient(700px 380px at 100% 0%, rgba(229, 242, 234, 0.85) 0%, transparent 46%);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Heiti TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+      overscroll-behavior-y: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-image:
+          radial-gradient(800px 380px at 0% -10%, #1a2a22 0%, transparent 55%),
+          radial-gradient(600px 320px at 100% 0%, #18241e 0%, transparent 50%);
+      }
+    }
+    button, a, input, textarea, label { touch-action: manipulation; }
+    button, input, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+    ::selection { background: #cfe6da; }
+    .app { width: min(100%, 520px); margin: 0 auto; min-height: 100vh; min-height: 100dvh; }
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: var(--bg);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #146b4a;
+      color: #f4fff8;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 22px;
+    }
+    h1 { font-size: 22px; line-height: 1.15; margin: 0; }
+    .kicker { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+    .view-label { margin: 0; color: var(--muted); font-weight: 700; }
+    .banner, .offline {
+      margin: 0 16px 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+    main { padding: 4px 16px calc(104px + env(safe-area-inset-bottom)); }
+    main:focus { outline: none; }
+    body.reviewing .top { display: none; }
+    body.reviewing main {
+      padding-top: calc(8px + env(safe-area-inset-top));
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+    body.keyboard .tabbar { display: none; }
+    body.keyboard main { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    body.modal-open { overflow: hidden; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .stack-lg { display: flex; flex-direction: column; gap: 16px; }
+    .lead { margin: 0; font-size: 16px; color: var(--muted); }
+    .fine { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn.primary { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
+    .btn.gold { background: var(--gold-btn); border-color: var(--gold-btn); color: #fff8f3; }
+    .btn.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; }
+    .btn, .chip, .stats button { scroll-margin-bottom: 140px; scroll-margin-top: 88px; }
+    .form-actions {
+      position: sticky;
+      bottom: calc(76px + env(safe-area-inset-bottom) + var(--kb, 0px));
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      background: linear-gradient(to top, var(--bg) 72%, transparent);
+    }
+    body.keyboard .form-actions { bottom: calc(8px + env(safe-area-inset-bottom) + var(--kb, 0px)); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .stats button {
+      min-height: 64px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 6px 4px;
+    }
+    .stats strong { display: block; font-size: 20px; line-height: 1.2; }
+    .stats span { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .stats button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--btn); }
+    .filters { border: 0; margin: 0; padding: 0; }
+    .filters legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-weight: 700;
+      width: auto;
+    }
+    .chip[aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
+    .search, input, textarea {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 450;
+    }
+    textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+    .hint { color: var(--muted); font-weight: 450; font-size: 14px; }
+    .error { color: var(--danger); font-weight: 700; font-size: 14px; }
+    .item, .panel, .face {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .item { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .item-open {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-radius: 12px;
+    }
+    .open-label { color: var(--link); font-weight: 700; }
+    .row-between { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .badge.word, .badge.new { background: var(--sea-soft); color: var(--sea); }
+    .badge.pattern, .badge.learning { background: var(--gold-soft); color: var(--gold); }
+    .badge.mastered { background: var(--soft); color: var(--link); }
+    .item-front, .prompt {
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+    .item-front { font-size: 22px; margin: 4px 0; }
+    .item-meaning { margin: 0; }
+    .item-example, .example {
+      margin: 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .item-example {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .meta { margin: 0; color: var(--muted); font-size: 14px; }
+    .panel { padding: 16px; }
+    .segment { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .seg {
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      background: var(--paper);
+    }
+    .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .seg.is-selected { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
+    .pos-chip { width: auto; min-height: 44px; }
+    .review-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .review-top .btn { width: auto; min-width: 88px; }
+    .progress-track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+    .progress-track span { display: block; height: 100%; background: var(--btn); }
+    .flipper { display: grid; }
+    .face {
+      grid-area: 1 / 1;
+      padding: 22px 18px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    button.face { text-align: left; cursor: pointer; width: 100%; }
+    .face.back { opacity: 0; transform: rotateY(88deg); pointer-events: none; }
+    .flipper.is-flipped .face.front { opacity: 0; transform: rotateY(-88deg); pointer-events: none; }
+    .flipper.is-flipped .face.back { opacity: 1; transform: none; pointer-events: auto; }
+    .tap-hint { margin-top: auto; color: var(--muted); font-weight: 700; }
+    .meaning-lg { margin: 0; font-size: 28px; line-height: 1.35; }
+    .tabbar {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(100%, 520px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      z-index: 6;
+    }
+    .tabbar a {
+      min-height: 56px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tabbar a[aria-current="page"] { color: var(--link); background: var(--soft); }
+    .tabbar svg { width: 22px; height: 22px; }
+    .toast {
+      margin: 0 16px 8px;
+      background: #1c1915;
+      color: #fffdf8;
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(20, 16, 10, 0.46);
+      display: grid;
+      align-items: end;
+      justify-content: center;
+      padding: 16px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .dialog {
+      width: min(100vw - 32px, 480px);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .export-box { min-height: 140px; max-height: 220px; }
+    .file-btn { position: relative; overflow: hidden; cursor: pointer; }
+    .file-btn input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .loading { padding: 24px 0; }
+    @media (min-width: 640px) {
+      .modal { align-items: center; }
+    }
+    @media (min-height: 700px) {
+      .face { min-height: 300px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .face { transition: none; }
+      .btn:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">字</span>
+        <div>
+          <p class="kicker">英文單字與句型</p>
+          <h1>字卡</h1>
+        </div>
+      </div>
+      <p id="view-label" class="view-label">瀏覽</p>
+    </header>
+    <p id="file-banner" class="banner" hidden></p>
+    <p id="offline" class="offline" hidden>目前沒有網路。字卡存在這台手機裡，仍可新增與複習。</p>
+    <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+    <main id="main" tabindex="-1">
+      <p class="loading">正在讀取這台裝置上的字卡…</p>
+    </main>
+    <nav class="tabbar" id="tabbar" aria-label="主要">
+      <a href="#/" data-tab="browse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        瀏覽
+      </a>
+      <a href="#/review" data-tab="review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="5" width="12" height="14" rx="2"/><path d="M9 9h6M9 13h4"/></svg>
+        複習
+      </a>
+      <a href="#/new" data-tab="new">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        新增
+      </a>
+      <a href="#/backup" data-tab="backup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>
+        備份
+      </a>
+    </nav>
+  </div>
+  <div id="modal" class="modal" hidden></div>
+  <noscript>
+    <p class="banner">請開啟 JavaScript。字卡需要它才能把資料存在這台手機裡。</p>
+  </noscript>
+  <script src="./logic.js"></script>
+  <script>
+    (function () {
+      var L = window.FlashLogic;
+      var main = document.getElementById("main");
+      if (!L) {
+        main.textContent = "找不到練習程式。請確認 logic.js 和 index.html 在同一個資料夾。";
+        return;
+      }
+
+      var LS_KEY = "zh-flashcards.state";
+      var REVIEW_KEY = "zh-flashcards.review";
+      var FILTER_KEY = "zh-flashcards.filters";
+      var HINT_KEY = "zh-flashcards.installHint";
+      var RETURN_KEY = "zh-flashcards.return";
+      var DB_NAME = "zh-flashcards";
+      var DB_VERSION = 1;
+      var STORE = "state";
+      var STATE_ID = "main";
+      var STATUS = { new: "新卡片", learning: "學習中", mastered: "已掌握" };
+      var TYPE = { word: "單字", pattern: "句型" };
+
+      var state = {
+        cards: [],
+        revision: 0,
+        ready: false,
+        storageError: "",
+        query: "",
+        typeFilter: "all",
+        statusFilter: "all",
+        review: null,
+        doneSummary: null,
+        toastTimer: 0,
+        installEvent: null,
+        hideHint: false,
+        importPreview: null,
+        importError: "",
+        confirmReplace: false,
+        exportJson: "",
+        formErrors: null,
+        draft: null,
+        lastRoute: ""
+      };
+
+      function h(tag, props, children) {
+        var node = document.createElement(tag);
+        props = props || {};
+        Object.keys(props).forEach(function (key) {
+          var value = props[key];
+          if (value == null || value === false) return;
+          if (key === "class") node.className = value;
+          else if (key === "dataset") {
+            Object.keys(value).forEach(function (name) {
+              node.dataset[name] = value[name];
+            });
+          } else if (key === "value") node.value = value;
+          else if (key === "disabled" || key === "checked" || key === "readOnly") node[key] = !!value;
+          else node.setAttribute(key, value === true ? "" : String(value));
+        });
+        var list = Array.isArray(children) ? children : children == null ? [] : [children];
+        list.forEach(function (child) {
+          if (child == null || child === false) return;
+          if (typeof child === "string" || typeof child === "number") node.appendChild(document.createTextNode(String(child)));
+          else node.appendChild(child);
+        });
+        return node;
+      }
+
+      function cssEscape(value) {
+        if (window.CSS && CSS.escape) return CSS.escape(String(value));
+        return String(value).replace(/[^a-zA-Z0-9_-]/g, "");
+      }
+
+      function toast(message) {
+        var el = document.getElementById("toast");
+        el.textContent = message;
+        el.hidden = false;
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
+      }
+
+      function isStandalone() {
+        return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      }
+
+      function storageProbe() {
+        try {
+          localStorage.setItem("__zh_probe", "1");
+          localStorage.removeItem("__zh_probe");
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function route() {
+        var raw = (location.hash || "#/").replace(/^#/, "");
+        var path = raw.split("?")[0];
+        if (path === "/" || path === "") return { name: "browse" };
+        if (path === "/new") return { name: "form", id: null };
+        if (path === "/review") return { name: "review" };
+        if (path === "/backup") return { name: "backup" };
+        var edit = path.match(/^\/edit\/([^/]+)$/);
+        if (edit) return { name: "form", id: decodeURIComponent(edit[1]) };
+        return { name: "browse" };
+      }
+
+      function findCard(id) {
+        return state.cards.find(function (card) { return card.id === id; }) || null;
+      }
+
+      function formatTime(iso) {
+        if (!iso) return "";
+        var date = new Date(iso);
+        if (isNaN(date.getTime())) return "";
+        return new Intl.DateTimeFormat("zh-Hant-TW", {
+          timeZone: "Asia/Taipei",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23"
+        }).format(date);
+      }
+
+      function metaLine(card) {
+        var bits = ["複習 " + (card.reviewCount || 0) + " 次"];
+        bits.push(card.lastReviewedAt ? "上次 " + formatTime(card.lastReviewedAt) : "尚未複習");
+        return bits.join(" · ");
+      }
+
+      function openDb() {
+        return new Promise(function (resolve, reject) {
+          var req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error || new Error("idb")); };
+        });
+      }
+
+      function loadIdb() {
+        return openDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(STORE, "readonly");
+            var req = tx.objectStore(STORE).get(STATE_ID);
+            req.onsuccess = function () { db.close(); resolve(req.result || null); };
+            req.onerror = function () { db.close(); reject(req.error); };
+          });
+        });
+      }
+
+      function saveIdb(snapshot) {
+        return openDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(STORE, "readwrite");
+            tx.objectStore(STORE).put({ id: STATE_ID, revision: snapshot.revision, cards: snapshot.cards });
+            tx.oncomplete = function () { db.close(); resolve(); };
+            tx.onerror = function () { db.close(); reject(tx.error || new Error("idb")); };
+            tx.onabort = function () { db.close(); reject(tx.error || new Error("idb")); };
+          });
+        });
+      }
+
+      function saveLocal(snapshot) {
+        localStorage.setItem(LS_KEY, JSON.stringify({ revision: snapshot.revision, cards: snapshot.cards }));
+      }
+
+      function revisionOf(snapshot) {
+        if (!snapshot || typeof snapshot !== "object" || !Array.isArray(snapshot.cards)) return null;
+        var rev = Number(snapshot.revision);
+        return { revision: isFinite(rev) ? rev : 0, cards: snapshot.cards };
+      }
+
+      function pickNewer(a, b) {
+        if (!a) return b;
+        if (!b) return a;
+        return a.revision >= b.revision ? a : b;
+      }
+
+      async function heal(best, idbRaw, localRaw) {
+        var idbRev = revisionOf(idbRaw);
+        var localRev = revisionOf(localRaw);
+        if (!idbRev || idbRev.revision !== best.revision) {
+          try { await saveIdb(best); } catch (err) {}
+        }
+        if (!localRev || localRev.revision !== best.revision) {
+          try { saveLocal(best); } catch (err) {}
+        }
+      }
+
+      async function loadState() {
+        var idb = null;
+        var local = null;
+        try { idb = await loadIdb(); } catch (err) { idb = null; }
+        try {
+          var raw = localStorage.getItem(LS_KEY);
+          if (raw) local = JSON.parse(raw);
+        } catch (err) { local = null; }
+        var best = pickNewer(revisionOf(idb), revisionOf(local));
+        if (!best) return { revision: 0, cards: [] };
+        await heal(best, idb, local);
+        return best;
+      }
+
+      async function persistBoth(snapshot) {
+        var localOk = false;
+        var idbOk = false;
+        var failure = null;
+        try { saveLocal(snapshot); localOk = true; } catch (err) { failure = err; }
+        try { await saveIdb(snapshot); idbOk = true; } catch (err) { failure = failure || err; }
+        if (!localOk && !idbOk) throw failure || new Error("save");
+      }
+
+      function saveErrorMessage(err) {
+        if (err && err.name === "QuotaExceededError") return "儲存空間不足。請先到備份匯出 JSON，再刪掉一些卡片。";
+        return "無法儲存。若開著私人瀏覽或無痕模式，請改用一般視窗。";
+      }
+
+      async function commit(cards, message) {
+        if (state.busy) return false;
+        state.busy = true;
+        var snapshot = { revision: state.revision + 1, cards: cards };
+        try {
+          await persistBoth(snapshot);
+        } catch (err) {
+          toast(saveErrorMessage(err));
+          return false;
+        } finally {
+          state.busy = false;
+        }
+        state.revision = snapshot.revision;
+        state.cards = cards;
+        if (message) toast(message);
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+        return true;
+      }
+
+      function upsert(cards, card) {
+        var next = cards.slice();
+        var index = next.findIndex(function (item) { return item.id === card.id; });
+        if (index === -1) next.push(card);
+        else next[index] = card;
+        return next;
+      }
+
+      function readSession() {
+        try {
+          var raw = sessionStorage.getItem(REVIEW_KEY);
+          if (!raw) return null;
+          var data = JSON.parse(raw);
+          if (!data || !Array.isArray(data.ids)) return null;
+          return data;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function persistReview() {
+        if (!state.review) return;
+        try {
+          sessionStorage.setItem(REVIEW_KEY, JSON.stringify({
+            ids: state.review.ids,
+            index: state.review.index,
+            scope: state.review.scope,
+            reviewed: state.review.reviewed,
+            mastered: state.review.mastered
+          }));
+        } catch (err) {}
+      }
+
+      function saveFilters() {
+        try {
+          sessionStorage.setItem(FILTER_KEY, JSON.stringify({
+            query: state.query,
+            typeFilter: state.typeFilter,
+            statusFilter: state.statusFilter
+          }));
+        } catch (err) {}
+      }
+
+      function hydrateReview() {
+        if (state.review) return;
+        if (route().name !== "review") return;
+        var saved = readSession();
+        if (saved && saved.index < saved.ids.length) {
+          state.review = {
+            active: true,
+            ids: saved.ids,
+            index: saved.index || 0,
+            scope: saved.scope || "unmastered",
+            flipped: false,
+            reviewed: saved.reviewed || 0,
+            mastered: saved.mastered || 0
+          };
+        }
+      }
+
+      function syncBanners() {
+        var file = document.getElementById("file-banner");
+        var showFile = location.protocol === "file:";
+        file.hidden = !showFile;
+        if (showFile) file.textContent = "請用 http 或 https 網址打開，不要直接點開檔案。加入主畫面和離線需要網址。";
+        document.getElementById("offline").hidden = navigator.onLine;
+      }
+
+      function syncChrome() {
+        var r = route();
+        var reviewing = r.name === "review" && !!state.review;
+        document.body.classList.toggle("reviewing", reviewing);
+        document.body.dataset.view = r.name;
+        var titles = { browse: "瀏覽", review: "複習", backup: "備份", form: r.id ? "編輯" : "新增" };
+        document.title = "字卡 — " + (titles[r.name] || "瀏覽");
+        document.getElementById("view-label").textContent = titles[r.name] || "瀏覽";
+        var tab = r.name === "form" && !r.id ? "new" : r.name === "form" ? "" : r.name;
+        document.querySelectorAll("[data-tab]").forEach(function (el) {
+          if (el.dataset.tab === tab) el.setAttribute("aria-current", "page");
+          else el.removeAttribute("aria-current");
+        });
+        document.getElementById("tabbar").hidden = reviewing;
+        syncBanners();
+      }
+
+      function installText() {
+        var ua = navigator.userAgent || "";
+        var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (ios) return "用 Safari 打開這個頁面，點分享按鈕（方框加向上箭頭），再點「加入主畫面」。之後從主畫面圖示打開，沒有網路也能複習。";
+        return "用 Chrome 打開，點右上角選單（三個點），再點「安裝應用程式」或「加到主畫面」。安裝後可離線使用。";
+      }
+
+      function installCard() {
+        if (state.hideHint || isStandalone()) return null;
+        var kids = [h("p", { class: "lead" }, installText())];
+        if (state.installEvent) kids.push(h("button", { type: "button", class: "btn primary", dataset: { action: "install" } }, "安裝到手機"));
+        kids.push(h("button", { type: "button", class: "btn", dataset: { action: "dismiss-hint" } }, "知道了"));
+        return h("section", { class: "panel stack" }, kids);
+      }
+
+      function chip(action, value, pressed, label) {
+        return h("button", {
+          type: "button",
+          class: "chip",
+          "aria-pressed": pressed ? "true" : "false",
+          "data-focus": action + "-" + value,
+          dataset: { action: action, value: value }
+        }, label);
+      }
+
+      function cardNode(card) {
+        return h("article", { class: "item" }, [
+          h("a", { class: "item-open", href: "#/edit/" + encodeURIComponent(card.id), "aria-label": "編輯 " + card.front }, [
+            h("div", { class: "row-between" }, [
+              h("span", { class: "badge " + card.cardType }, TYPE[card.cardType] || "單字"),
+              h("span", { class: "badge " + (card.status || "new") }, STATUS[card.status] || "新卡片")
+            ]),
+            h("p", { class: "item-front", lang: "en" }, card.front),
+            h("p", { class: "item-meaning" }, card.meaning),
+            h("p", { class: "item-example", lang: "en" }, card.example),
+            h("p", { class: "meta" }, metaLine(card)),
+            h("span", { class: "open-label" }, "編輯")
+          ]),
+          h("button", { type: "button", class: "btn danger", dataset: { action: "ask-delete", cardId: card.id } }, "刪除")
+        ]);
+      }
+
+      function filteredCards() {
+        return L.filterCards(L.sortCards(state.cards), {
+          query: state.query,
+          type: state.typeFilter,
+          status: state.statusFilter
+        });
+      }
+
+      function paintList() {
+        var host = document.getElementById("card-list");
+        var count = document.getElementById("result-count");
+        var items = filteredCards();
+        if (count) count.textContent = "顯示 " + items.length + " 張";
+        if (!host) return;
+        host.replaceChildren();
+        if (!items.length) {
+          host.appendChild(h("p", { class: "empty-inline" }, "沒有符合的字卡。換個關鍵字，或清除篩選。"));
+          host.appendChild(h("button", { type: "button", class: "btn", "data-focus": "clear-filters", dataset: { action: "clear-filters" } }, "清除篩選"));
+          return;
+        }
+        items.forEach(function (card) { host.appendChild(cardNode(card)); });
+      }
+
+      function renderBrowse() {
+        var counts = L.counts(state.cards);
+        var parts = [];
+        var hint = installCard();
+        if (hint) parts.push(hint);
+        if (!state.cards.length) {
+          parts.push(h("section", { class: "stack-lg" }, [
+            h("h2", null, "還沒有字卡"),
+            h("p", { class: "lead" }, "加一張今天想記的單字，或一段還沒用順的句型。資料只會留在這台手機。"),
+            h("a", { class: "btn primary", href: "#/new" }, "新增第一張"),
+            h("button", { type: "button", class: "btn", dataset: { action: "samples" } }, "載入範例")
+          ]));
+          return h("div", { class: "stack-lg" }, parts);
+        }
+        parts.push(h("div", { class: "stats" }, [
+          statButton("all", counts.all, "全部"),
+          statButton("new", counts.new, "新卡片"),
+          statButton("learning", counts.learning, "學習中"),
+          statButton("mastered", counts.mastered, "已掌握")
+        ]));
+        parts.push(h("label", { class: "field" }, [
+          "搜尋",
+          h("input", {
+            id: "search",
+            class: "search",
+            type: "search",
+            placeholder: "單字、中文、例句",
+            value: state.query,
+            autocomplete: "off"
+          })
+        ]));
+        parts.push(h("fieldset", { class: "filters" }, [
+          h("legend", null, "類型"),
+          h("div", { class: "chips" }, [
+            chip("filter-type", "all", state.typeFilter === "all", "全部"),
+            chip("filter-type", "word", state.typeFilter === "word", "單字"),
+            chip("filter-type", "pattern", state.typeFilter === "pattern", "句型")
+          ])
+        ]));
+        parts.push(h("fieldset", { class: "filters" }, [
+          h("legend", null, "狀態"),
+          h("div", { class: "chips" }, [
+            chip("filter-status", "all", state.statusFilter === "all", "全部"),
+            chip("filter-status", "new", state.statusFilter === "new", "新卡片"),
+            chip("filter-status", "learning", state.statusFilter === "learning", "學習中"),
+            chip("filter-status", "mastered", state.statusFilter === "mastered", "已掌握"),
+            chip("filter-status", "unmastered", state.statusFilter === "unmastered", "未掌握")
+          ])
+        ]));
+        parts.push(h("p", { id: "result-count", class: "fine", "aria-live": "polite" }, ""));
+        var list = h("div", { id: "card-list", class: "stack" });
+        parts.push(list);
+        parts.push(h("p", { class: "fine" }, "字卡只存在這台手機。換機前到「備份」匯出 JSON。"));
+        return h("div", { class: "stack-lg" }, parts);
+      }
+
+      function statButton(value, count, label) {
+        return h("button", {
+          type: "button",
+          "aria-pressed": state.statusFilter === value ? "true" : "false",
+          "data-focus": "filter-status-" + value,
+          dataset: { action: "filter-status", value: value }
+        }, [h("strong", null, String(count)), h("span", null, label)]);
+      }
+
+      function formValues(existing) {
+        if (state.draft && state.draft.forId === (existing ? existing.id : "new")) return state.draft.values;
+        if (existing) return existing;
+        return { cardType: "word", front: "", meaning: "", example: "", partOfSpeech: "", note: "" };
+      }
+
+      function fieldError(name) {
+        return state.formErrors && state.formErrors[name] ? h("span", { class: "error" }, state.formErrors[name]) : null;
+      }
+
+      function renderForm(id) {
+        var existing = id ? findCard(id) : null;
+        if (id && !existing) {
+          return h("section", { class: "stack" }, [
+            h("h2", null, "找不到這張卡片"),
+            h("a", { class: "btn", href: "#/" }, "回瀏覽")
+          ]);
+        }
+        var values = formValues(existing);
+        var frontHint = values.cardType === "pattern" ? "例如 the more …, the more …" : "例如 reluctant";
+        var view = h("form", { id: "card-form", class: "stack-lg", autocomplete: "off" }, [
+          h("h2", null, existing ? "編輯卡片" : "新增卡片"),
+          h("fieldset", { class: "filters" }, [
+            h("legend", null, "類型"),
+            h("div", { class: "segment" }, [
+              segLabel("word", values.cardType, "單字"),
+              segLabel("pattern", values.cardType, "句型")
+            ]),
+            fieldError("cardType")
+          ]),
+          h("label", { class: "field" }, [
+            "單字或句型",
+            h("textarea", {
+              id: "front",
+              name: "front",
+              rows: "2",
+              maxlength: "200",
+              required: false,
+              placeholder: frontHint,
+              lang: "en",
+              autocapitalize: "off",
+              autocorrect: "off",
+              spellcheck: "false",
+              value: values.front || ""
+            }),
+            h("span", { class: "hint" }, "單字例：reluctant。句型例：the more …, the more …"),
+            fieldError("front")
+          ]),
+          h("label", { class: "field" }, [
+            "中文意思",
+            h("textarea", { id: "meaning", name: "meaning", rows: "2", maxlength: "400", value: values.meaning || "" }),
+            fieldError("meaning")
+          ]),
+          h("label", { class: "field" }, [
+            "例句",
+            h("textarea", {
+              id: "example",
+              name: "example",
+              rows: "4",
+              maxlength: "800",
+              lang: "en",
+              autocapitalize: "off",
+              autocorrect: "off",
+              spellcheck: "false",
+              value: values.example || ""
+            }),
+            h("span", { class: "hint" }, "寫一句你自己用得上的話，比抄字典更容易記得。"),
+            fieldError("example")
+          ]),
+          h("label", { class: "field" }, [
+            "詞性（選填）",
+            h("input", { id: "partOfSpeech", name: "partOfSpeech", maxlength: "40", placeholder: "例如 形容詞", value: values.partOfSpeech || "" }),
+            h("div", { class: "chips" }, ["名詞", "動詞", "形容詞", "副詞", "介系詞", "連接詞", "片語"].map(function (pos) {
+              return h("button", { type: "button", class: "chip pos-chip", dataset: { action: "pos", pos: pos } }, pos);
+            })),
+            fieldError("partOfSpeech")
+          ]),
+          h("label", { class: "field" }, [
+            "備註（選填）",
+            h("textarea", { id: "note", name: "note", rows: "3", maxlength: "800", value: values.note || "" }),
+            fieldError("note")
+          ]),
+          existing ? h("section", { class: "panel stack" }, [
+            h("p", { class: "meta" }, "狀態：" + (STATUS[existing.status] || "新卡片")),
+            h("p", { class: "meta" }, metaLine(existing)),
+            h("p", { class: "meta" }, "建立於 " + (formatTime(existing.createdAt) || "—")),
+            h("button", { type: "button", class: "btn", dataset: { action: "mark", kind: "reviewed", cardId: existing.id } }, "標記已複習"),
+            h("button", { type: "button", class: "btn gold", dataset: { action: "mark", kind: "mastered", cardId: existing.id } }, "標記已掌握"),
+            existing.status === "mastered" ? h("button", { type: "button", class: "btn", dataset: { action: "mark", kind: "reopen", cardId: existing.id } }, "改回未掌握") : null
+          ]) : null,
+          existing ? h("button", { type: "button", class: "btn danger", dataset: { action: "ask-delete", cardId: existing.id } }, "刪除這張卡片") : null,
+          h("div", { class: "form-actions" }, [
+            h("button", { type: "submit", class: "btn primary" }, "儲存"),
+            h("button", { type: "button", class: "btn", dataset: { action: "cancel" } }, "取消")
+          ])
+        ]);
+        return view;
+      }
+
+      function segLabel(value, current, label) {
+        return h("label", { class: "seg" + (current === value ? " is-selected" : "") }, [
+          h("input", { type: "radio", name: "cardType", value: value, checked: current === value }),
+          label
+        ]);
+      }
+
+      function scopeCount(scope) {
+        var counts = L.counts(state.cards);
+        return scope === "all" ? counts.all : counts.unmastered;
+      }
+
+      function summaryNode() {
+        var s = state.doneSummary;
+        if (!s) return null;
+        var text = "這輪共 " + s.total + " 張。";
+        if (!s.reviewed) text += "還沒有標記，下一輪可以再練。";
+        else {
+          text += "記錄了 " + s.reviewed + " 次複習";
+          if (s.mastered) text += "，其中 " + s.mastered + " 次標成已掌握";
+          text += "。";
+        }
+        return h("section", { class: "panel" }, [h("h2", null, "這輪複習完成"), h("p", null, text)]);
+      }
+
+      function renderSetup() {
+        var scope = "unmastered";
+        var count = scopeCount(scope);
+        return h("div", { class: "stack-lg" }, [
+          summaryNode(),
+          h("h2", null, "開始複習"),
+          h("p", { class: "lead" }, "先看正面的英文，想得起來再翻面。預設只練尚未掌握的卡片，順序會打亂。"),
+          h("div", { class: "segment", id: "scope-segment" }, [
+            scopeLabel("unmastered", true, "尚未掌握"),
+            scopeLabel("all", false, "全部卡片")
+          ]),
+          h("p", { id: "scope-hint", class: "fine" }, count ? "會隨機抽出 " + count + " 張。" : "這個範圍裡目前沒有卡片。"),
+          h("button", {
+            type: "button",
+            id: "start-review",
+            class: "btn primary",
+            disabled: count === 0,
+            dataset: { action: "start-review" }
+          }, "開始複習")
+        ]);
+      }
+
+      function scopeLabel(value, selected, label) {
+        return h("label", { class: "seg" + (selected ? " is-selected" : "") }, [
+          h("input", { type: "radio", name: "scope", value: value, checked: selected }),
+          label
+        ]);
+      }
+
+      function renderReviewCard(card) {
+        var index = state.review.index;
+        var total = state.review.ids.length;
+        var pct = Math.round(((index + 1) / total) * 100);
+        var front = h("button", {
+          type: "button",
+          class: "face front",
+          "aria-expanded": "false",
+          dataset: { action: "flip" }
+        }, [
+          h("span", { class: "badge " + card.cardType }, TYPE[card.cardType] || "單字"),
+          h("span", { class: "prompt", lang: "en" }, card.front),
+          h("span", { class: "tap-hint" }, "點一下看意思")
+        ]);
+        var backKids = [
+          h("span", { class: "badge " + (card.status || "new") }, STATUS[card.status] || "新卡片"),
+          h("h2", { id: "meaning-reveal", class: "meaning-lg", tabindex: "-1" }, card.meaning),
+          h("p", { class: "meta" }, "例句"),
+          h("p", { class: "example", lang: "en" }, card.example)
+        ];
+        if (card.partOfSpeech) backKids.push(h("p", { class: "meta" }, "詞性：" + card.partOfSpeech));
+        if (card.note) backKids.push(h("p", { class: "meta" }, "備註：" + card.note));
+        backKids.push(h("p", { class: "meta" }, metaLine(card)));
+        backKids.push(h("button", { type: "button", class: "btn", dataset: { action: "flip" } }, "看正面"));
+        backKids.push(h("a", { class: "btn", href: "#/edit/" + encodeURIComponent(card.id) }, "編輯這張"));
+        var back = h("div", { class: "face back", "aria-hidden": "true", dataset: { action: "flip" } }, backKids);
+        return h("div", { class: "stack-lg" }, [
+          h("div", { class: "review-top" }, [
+            h("button", { type: "button", class: "btn", dataset: { action: "end-review" } }, "結束"),
+            h("p", { class: "meta" }, "第 " + (index + 1) + " 張，共 " + total + " 張")
+          ]),
+          h("div", { class: "progress-track", role: "progressbar", "aria-valuemin": "1", "aria-valuemax": String(total), "aria-valuenow": String(index + 1) }, [
+            h("span", { style: "width:" + pct + "%" })
+          ]),
+          h("div", { class: "flipper" + (state.review.flipped ? " is-flipped" : "") }, [front, back]),
+          h("div", { class: "stack" }, [
+            h("div", { class: "row-2" }, [
+              h("button", { type: "button", class: "btn", disabled: index === 0, dataset: { action: "step", delta: "-1" } }, "上一張"),
+              h("button", { type: "button", class: "btn", dataset: { action: "step", delta: "1" } }, index === total - 1 ? "結束這輪" : "下一張")
+            ]),
+            h("button", { type: "button", class: "btn gold", dataset: { action: "mark", kind: "mastered", cardId: card.id } }, "標記已掌握"),
+            h("button", { type: "button", class: "btn primary", dataset: { action: "mark", kind: "reviewed", cardId: card.id } }, "標記已複習")
+          ])
+        ]);
+      }
+
+      function renderReview() {
+        if (!state.review) return renderSetup();
+        var card = null;
+        while (state.review.index < state.review.ids.length) {
+          card = findCard(state.review.ids[state.review.index]);
+          if (card) break;
+          state.review.index += 1;
+          card = null;
+        }
+        if (!card) {
+          state.doneSummary = {
+            reviewed: state.review.reviewed,
+            mastered: state.review.mastered,
+            total: state.review.ids.length
+          };
+          state.review = null;
+          try { sessionStorage.removeItem(REVIEW_KEY); } catch (err) {}
+          return renderSetup();
+        }
+        persistReview();
+        return renderReviewCard(card);
+      }
+
+      function renderBackup() {
+        var preview = null;
+        if (state.importError) preview = h("p", { class: "error", role: "alert" }, state.importError);
+        if (state.importPreview) {
+          var skipped = state.importPreview.skipped
+            ? "略過 " + state.importPreview.skipped + " 張不完整的。"
+            : "";
+          preview = h("section", { class: "panel stack" }, [
+            h("h2", null, "準備匯入"),
+            h("p", null, "讀到 " + state.importPreview.cards.length + " 張。 " + skipped),
+            h("button", { type: "button", class: "btn primary", dataset: { action: "import-merge" } }, "合併到現有字卡"),
+            h("button", { type: "button", class: "btn danger", dataset: { action: "import-replace" } }, state.confirmReplace ? "再按一次，取代全部" : "用這份備份取代全部"),
+            h("button", { type: "button", class: "btn", dataset: { action: "import-cancel" } }, "取消匯入")
+          ]);
+        }
+        return h("div", { class: "stack-lg" }, [
+          h("h2", null, "備份"),
+          h("p", { class: "lead" }, "字卡只存在這台手機的瀏覽器裡。清除網站資料或換手機之前，先匯出一份 JSON。"),
+          h("p", { class: "fine" }, "目前 " + state.cards.length + " 張。"),
+          h("button", { type: "button", class: "btn primary", dataset: { action: "export-share" } }, "匯出並分享"),
+          h("button", { type: "button", class: "btn", dataset: { action: "export-copy" } }, "複製 JSON"),
+          state.exportJson ? h("textarea", { class: "export-box", readOnly: true, "aria-label": "備份 JSON" }, []) : null,
+          h("label", { class: "btn file-btn" }, [
+            "選擇 JSON 檔",
+            h("input", { id: "import-file", type: "file", accept: "application/json,.json,text/plain", "aria-label": "選擇 JSON 檔" })
+          ]),
+          h("label", { class: "field" }, [
+            "或貼上 JSON",
+            h("textarea", { id: "import-text", rows: "5", placeholder: "{ \"cards\": [ … ] }" })
+          ]),
+          h("button", { type: "button", class: "btn", dataset: { action: "import-paste" } }, "解析貼上的內容"),
+          preview,
+          h("button", { type: "button", class: "btn", dataset: { action: "samples" } }, "載入範例單字與句型"),
+          state.installEvent ? h("button", { type: "button", class: "btn primary", dataset: { action: "install" } }, "安裝到手機") : null
+        ]);
+      }
+
+      function renderPrivate() {
+        return h("section", { class: "stack" }, [
+          h("h2", null, "無法在這個視窗儲存"),
+          h("p", null, "私人瀏覽或無痕模式可能不讓網站留下字卡。請改用一般視窗，或加入主畫面後再打開。")
+        ]);
+      }
+
+      function render() {
+        if (!state.ready) {
+          main.replaceChildren(h("p", { class: "loading" }, "正在讀取這台裝置上的字卡…"));
+          return;
+        }
+        var focusKey = document.activeElement && document.activeElement.getAttribute
+          ? document.activeElement.getAttribute("data-focus")
+          : null;
+        hydrateReview();
+        var r = route();
+        var view;
+        if (state.storageError === "private" && !state.cards.length && !storageProbe()) view = renderPrivate();
+        else if (r.name === "form") view = renderForm(r.id);
+        else if (r.name === "review") view = renderReview();
+        else if (r.name === "backup") view = renderBackup();
+        else view = renderBrowse();
+        syncChrome();
+        main.replaceChildren(view);
+        if (r.name === "browse" && state.cards.length) paintList();
+        if (r.name === "backup" && state.exportJson) {
+          var box = main.querySelector(".export-box");
+          if (box) box.value = state.exportJson;
+        }
+        if (focusKey) {
+          var next = main.querySelector('[data-focus="' + cssEscape(focusKey) + '"]');
+          if (next) next.focus();
+        }
+        var routeKey = location.hash || "#/";
+        if (routeKey !== state.lastRoute) {
+          state.lastRoute = routeKey;
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function applyFlipDom() {
+        var flipper = document.querySelector(".flipper");
+        if (!flipper || !state.review) return false;
+        var flipped = !!state.review.flipped;
+        flipper.classList.toggle("is-flipped", flipped);
+        var front = flipper.querySelector(".front");
+        var back = flipper.querySelector(".back");
+        if (front) {
+          front.setAttribute("aria-expanded", flipped ? "true" : "false");
+          front.tabIndex = flipped ? -1 : 0;
+          front.setAttribute("aria-hidden", flipped ? "true" : "false");
+        }
+        if (back) back.setAttribute("aria-hidden", flipped ? "false" : "true");
+        if (flipped) {
+          var meaning = document.getElementById("meaning-reveal");
+          if (meaning) meaning.focus();
+        }
+        return true;
+      }
+
+      function flip() {
+        if (!state.review) return;
+        state.review.flipped = !state.review.flipped;
+        if (!applyFlipDom()) render();
+      }
+
+      function finishReview() {
+        if (!state.review) return;
+        state.doneSummary = {
+          reviewed: state.review.reviewed,
+          mastered: state.review.mastered,
+          total: state.review.ids.length
+        };
+        state.review = null;
+        try { sessionStorage.removeItem(REVIEW_KEY); } catch (err) {}
+        render();
+      }
+
+      function step(delta) {
+        if (!state.review) return;
+        var next = state.review.index + delta;
+        if (delta > 0 && next >= state.review.ids.length) {
+          finishReview();
+          return;
+        }
+        if (next < 0 || next >= state.review.ids.length) return;
+        state.review.index = next;
+        state.review.flipped = false;
+        persistReview();
+        render();
+      }
+
+      function startReview() {
+        var selected = document.querySelector('input[name="scope"]:checked');
+        var scope = selected ? selected.value : "unmastered";
+        var ids = L.reviewQueue(state.cards, scope);
+        if (!ids.length) {
+          toast(scope === "all" ? "還沒有字卡可以複習" : "沒有尚未掌握的卡片");
+          return;
+        }
+        state.doneSummary = null;
+        state.review = {
+          active: true,
+          ids: ids,
+          index: 0,
+          scope: scope,
+          flipped: false,
+          reviewed: 0,
+          mastered: 0
+        };
+        persistReview();
+        render();
+      }
+
+      async function saveForm(form) {
+        var data = new FormData(form);
+        var input = {
+          cardType: data.get("cardType"),
+          front: data.get("front"),
+          meaning: data.get("meaning"),
+          example: data.get("example"),
+          partOfSpeech: data.get("partOfSpeech"),
+          note: data.get("note")
+        };
+        var checked = L.validateInput(input);
+        var current = route();
+        var existing = current.id ? findCard(current.id) : null;
+        if (!checked.ok) {
+          state.formErrors = checked.errors;
+          state.draft = { forId: existing ? existing.id : "new", values: input };
+          render();
+          var error = document.querySelector(".error");
+          if (error) error.scrollIntoView({ block: "center" });
+          return;
+        }
+        var now = new Date().toISOString();
+        var card;
+        if (existing) {
+          card = {
+            id: existing.id,
+            cardType: checked.value.cardType,
+            front: checked.value.front,
+            meaning: checked.value.meaning,
+            example: checked.value.example,
+            partOfSpeech: checked.value.partOfSpeech,
+            note: checked.value.note,
+            status: existing.status,
+            reviewCount: existing.reviewCount || 0,
+            lastReviewedAt: existing.lastReviewedAt || null,
+            createdAt: existing.createdAt,
+            updatedAt: now
+          };
+        } else {
+          card = {
+            id: L.uid(),
+            cardType: checked.value.cardType,
+            front: checked.value.front,
+            meaning: checked.value.meaning,
+            example: checked.value.example,
+            partOfSpeech: checked.value.partOfSpeech,
+            note: checked.value.note,
+            status: "new",
+            reviewCount: 0,
+            lastReviewedAt: null,
+            createdAt: now,
+            updatedAt: now
+          };
+        }
+        var cards = upsert(state.cards, card);
+        var ok = await commit(cards, existing ? "已儲存變更" : "已新增卡片");
+        if (!ok) return;
+        state.formErrors = null;
+        state.draft = null;
+        leaveForm();
+      }
+
+      function leaveForm() {
+        var back = "#/";
+        try {
+          back = sessionStorage.getItem(RETURN_KEY) || "#/";
+          sessionStorage.removeItem(RETURN_KEY);
+        } catch (err) {}
+        if (back.indexOf("#/") !== 0) back = "#/";
+        if ((location.hash || "#/") === back) render();
+        else location.hash = back;
+      }
+
+      async function mark(id, kind) {
+        var card = findCard(id);
+        if (!card) return;
+        var now = new Date().toISOString();
+        var nextCard = kind === "mastered" ? L.applyMastered(card, now) : kind === "reopen" ? L.reopenCard(card, now) : L.applyReviewed(card, now);
+        var label = kind === "mastered" ? "已標記為掌握" : kind === "reopen" ? "已改回學習中" : "已記錄這次複習";
+        var ok = await commit(upsert(state.cards, nextCard), label);
+        if (!ok) return;
+        if (state.review && route().name === "review" && (kind === "reviewed" || kind === "mastered")) {
+          state.review.reviewed += 1;
+          if (kind === "mastered") state.review.mastered += 1;
+          state.review.flipped = false;
+          step(1);
+          return;
+        }
+        render();
+      }
+
+      function askDelete(id) {
+        var card = findCard(id);
+        if (!card) return;
+        var root = document.getElementById("modal");
+        var dialog = h("div", { class: "dialog stack", role: "dialog", "aria-modal": "true", "aria-labelledby": "delete-title" }, [
+          h("h2", { id: "delete-title", tabindex: "-1" }, "刪除這張卡片？"),
+          h("p", null, "「" + card.front + "」會從這台手機移除。"),
+          h("button", { type: "button", class: "btn danger", dataset: { action: "confirm-delete", cardId: id } }, "刪除"),
+          h("button", { type: "button", class: "btn", dataset: { action: "close-modal" } }, "取消")
+        ]);
+        root.replaceChildren(h("div", { class: "modal-backdrop", dataset: { action: "close-backdrop" } }, [dialog]));
+        root.hidden = false;
+        document.body.classList.add("modal-open");
+        var title = document.getElementById("delete-title");
+        if (title) title.focus();
+      }
+
+      function closeModal() {
+        var root = document.getElementById("modal");
+        root.hidden = true;
+        root.replaceChildren();
+        document.body.classList.remove("modal-open");
+      }
+
+      async function confirmDelete(id) {
+        closeModal();
+        var cards = state.cards.filter(function (card) { return card.id !== id; });
+        var ok = await commit(cards, "已刪除卡片");
+        if (!ok) return;
+        if (route().name === "form") location.hash = "#/";
+        else render();
+      }
+
+      async function loadSamples() {
+        var result = L.withSamples(state.cards, new Date().toISOString());
+        if (!result.added) {
+          toast("範例已經在字卡裡了");
+          return;
+        }
+        var ok = await commit(result.cards, "已加入 " + result.added + " 張範例");
+        if (ok) render();
+      }
+
+      function payloadJson() {
+        return JSON.stringify(L.exportPayload(state.cards, new Date().toISOString()), null, 2);
+      }
+
+      async function exportCards(mode) {
+        var json = payloadJson();
+        var filename = "字卡備份-" + new Date().toISOString().slice(0, 10) + ".json";
+        state.exportJson = json;
+        if (mode === "copy") {
+          var copied = false;
+          try {
+            await navigator.clipboard.writeText(json);
+            copied = true;
+          } catch (err) { copied = false; }
+          render();
+          var box = document.querySelector(".export-box");
+          if (box) box.focus();
+          toast(copied ? "已複製 JSON" : "請在文字框裡長按複製");
+          return;
+        }
+        var file = new File([json], filename, { type: "application/json" });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: "字卡備份" });
+            toast("已開啟分享");
+            render();
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        var blob = new Blob([json], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        render();
+        toast("已準備備份");
+      }
+
+      function readFile(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () { resolve(String(reader.result || "")); };
+          reader.onerror = function () { reject(reader.error || new Error("read")); };
+          reader.readAsText(file);
+        });
+      }
+
+      function previewImport(text) {
+        var data;
+        try { data = JSON.parse(text); }
+        catch (err) {
+          state.importError = "這不是有效的 JSON";
+          state.importPreview = null;
+          render();
+          return;
+        }
+        var result = L.normalizeImport(data);
+        if (!result.ok) {
+          state.importError = result.error;
+          state.importPreview = null;
+          render();
+          return;
+        }
+        state.importError = "";
+        state.confirmReplace = false;
+        state.importPreview = result;
+        render();
+      }
+
+      async function importMerge() {
+        if (!state.importPreview) return;
+        var merged = L.mergeById(state.cards, state.importPreview.cards);
+        var count = state.importPreview.cards.length;
+        var ok = await commit(merged, "已合併 " + count + " 張");
+        if (!ok) return;
+        state.importPreview = null;
+        state.confirmReplace = false;
+        render();
+      }
+
+      async function importReplace() {
+        if (!state.importPreview) return;
+        if (!state.confirmReplace) {
+          state.confirmReplace = true;
+          render();
+          return;
+        }
+        var ok = await commit(state.importPreview.cards.slice(), "已用備份取代全部字卡");
+        if (!ok) return;
+        state.importPreview = null;
+        state.confirmReplace = false;
+        render();
+      }
+
+      function updateScopeHint() {
+        var selected = document.querySelector('input[name="scope"]:checked');
+        var hint = document.getElementById("scope-hint");
+        var start = document.getElementById("start-review");
+        if (!selected || !hint) return;
+        document.querySelectorAll("#scope-segment .seg").forEach(function (label) {
+          var input = label.querySelector("input");
+          label.classList.toggle("is-selected", !!(input && input.checked));
+        });
+        var count = scopeCount(selected.value);
+        hint.textContent = count ? "會隨機抽出 " + count + " 張。" : "這個範圍裡目前沒有卡片。";
+        if (start) start.disabled = count === 0;
+      }
+
+      function onClick(event) {
+        var editLink = event.target.closest && event.target.closest("a[href^='#/edit/']");
+        if (editLink && state.review && route().name === "review") {
+          try { sessionStorage.setItem(RETURN_KEY, "#/review"); } catch (err) {}
+        }
+        var el = event.target.closest && event.target.closest("[data-action]");
+        if (!el) return;
+        var action = el.dataset.action;
+        if (action === "close-backdrop") {
+          if (event.target === el) closeModal();
+          return;
+        }
+        if (action === "flip") {
+          if (event.target.closest("a")) return;
+          var selection = window.getSelection ? String(window.getSelection()) : "";
+          if (selection && event.target.closest(".back")) return;
+          event.preventDefault();
+          flip();
+          return;
+        }
+        if (action === "close-modal") { closeModal(); return; }
+        if (action === "dismiss-hint") {
+          state.hideHint = true;
+          try { localStorage.setItem(HINT_KEY, "1"); } catch (err) {}
+          render();
+          return;
+        }
+        if (action === "install") { promptInstall(); return; }
+        if (action === "samples") { loadSamples(); return; }
+        if (action === "ask-delete") { askDelete(el.dataset.cardId); return; }
+        if (action === "confirm-delete") { confirmDelete(el.dataset.cardId); return; }
+        if (action === "cancel") { leaveForm(); return; }
+        if (action === "pos") {
+          var input = document.getElementById("partOfSpeech");
+          if (input) { input.value = el.dataset.pos; input.focus(); }
+          return;
+        }
+        if (action === "filter-type") {
+          state.typeFilter = el.dataset.value;
+          saveFilters();
+          render();
+          return;
+        }
+        if (action === "filter-status") {
+          state.statusFilter = el.dataset.value;
+          saveFilters();
+          render();
+          return;
+        }
+        if (action === "clear-filters") {
+          state.query = "";
+          state.typeFilter = "all";
+          state.statusFilter = "all";
+          saveFilters();
+          render();
+          return;
+        }
+        if (action === "start-review") { startReview(); return; }
+        if (action === "end-review") {
+          state.review = null;
+          state.doneSummary = null;
+          try { sessionStorage.removeItem(REVIEW_KEY); } catch (err) {}
+          toast("已結束這輪");
+          render();
+          return;
+        }
+        if (action === "step") { step(Number(el.dataset.delta)); return; }
+        if (action === "mark") { mark(el.dataset.cardId, el.dataset.kind); return; }
+        if (action === "export-share") { exportCards("share"); return; }
+        if (action === "export-copy") { exportCards("copy"); return; }
+        if (action === "import-paste") {
+          var area = document.getElementById("import-text");
+          previewImport(area ? area.value : "");
+          return;
+        }
+        if (action === "import-merge") { importMerge(); return; }
+        if (action === "import-replace") { importReplace(); return; }
+        if (action === "import-cancel") {
+          state.importPreview = null;
+          state.importError = "";
+          state.confirmReplace = false;
+          render();
+        }
+      }
+
+      function onChange(event) {
+        if (event.target.name === "cardType") {
+          document.querySelectorAll(".segment .seg").forEach(function (label) {
+            var input = label.querySelector("input");
+            label.classList.toggle("is-selected", !!(input && input.checked));
+          });
+          var front = document.getElementById("front");
+          if (front && !front.value) {
+            front.placeholder = event.target.value === "pattern" ? "例如 the more …, the more …" : "例如 reluctant";
+          }
+        }
+        if (event.target.name === "scope") updateScopeHint();
+        if (event.target.id === "import-file") {
+          var file = event.target.files && event.target.files[0];
+          event.target.value = "";
+          if (!file) return;
+          if (file.size > 2000000) {
+            state.importError = "檔案太大";
+            state.importPreview = null;
+            render();
+            return;
+          }
+          readFile(file).then(previewImport).catch(function () {
+            state.importError = "這個檔案讀不出來";
+            state.importPreview = null;
+            render();
+          });
+        }
+      }
+
+      async function promptInstall() {
+        if (!state.installEvent) return;
+        state.installEvent.prompt();
+        try { await state.installEvent.userChoice; } catch (err) {}
+        state.installEvent = null;
+        render();
+      }
+
+      function registerSw() {
+        if (location.protocol === "file:") return;
+        if (!("serviceWorker" in navigator)) return;
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+      }
+
+      document.getElementById("modal").addEventListener("click", function (event) {
+        if (event.target.id === "modal") closeModal();
+      });
+      document.body.addEventListener("click", onClick);
+      document.body.addEventListener("change", onChange);
+      document.body.addEventListener("submit", function (event) {
+        if (event.target.id === "card-form") {
+          event.preventDefault();
+          saveForm(event.target);
+        }
+      });
+      document.body.addEventListener("input", function (event) {
+        if (event.target.id === "search") {
+          state.query = event.target.value;
+          saveFilters();
+          paintList();
+        }
+      });
+      document.body.addEventListener("focusin", function (event) {
+        if (event.target.matches && event.target.matches("input, textarea")) {
+          document.body.classList.add("keyboard");
+          setTimeout(function () { event.target.scrollIntoView({ block: "center" }); }, 280);
+        }
+      });
+      document.body.addEventListener("focusout", function (event) {
+        if (event.target.matches && event.target.matches("input, textarea")) {
+          document.body.classList.remove("keyboard");
+        }
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeModal();
+        var flipTarget = event.target.closest && event.target.closest("[data-action='flip']");
+        if (flipTarget && (event.key === "Enter" || event.key === " ")) {
+          if (event.target.tagName === "BUTTON" || event.target.getAttribute("role") === "button") return;
+          event.preventDefault();
+          flip();
+          return;
+        }
+        if (event.target.matches && event.target.matches("input, textarea")) return;
+        if (route().name !== "review" || !state.review) return;
+        if (event.code === "Space") { event.preventDefault(); flip(); }
+        if (event.key === "ArrowRight") step(1);
+        if (event.key === "ArrowLeft") step(-1);
+      });
+      window.addEventListener("hashchange", function () {
+        if (route().name !== "form") {
+          try { sessionStorage.removeItem(RETURN_KEY); } catch (err) {}
+        }
+        closeModal();
+        state.formErrors = null;
+        state.draft = null;
+        render();
+      });
+      window.addEventListener("online", syncBanners);
+      window.addEventListener("offline", syncBanners);
+      function syncKeyboardOffset() {
+        var vv = window.visualViewport;
+        if (!vv) return;
+        var offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+        document.documentElement.style.setProperty("--kb", offset + "px");
+      }
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncKeyboardOffset);
+        window.visualViewport.addEventListener("scroll", syncKeyboardOffset);
+      }
+      window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        state.installEvent = event;
+        if (state.ready) render();
+      });
+
+      async function init() {
+        try {
+          var loaded = await loadState();
+          var normalized = L.normalizeImport(loaded.cards);
+          state.cards = normalized.cards || [];
+          state.revision = loaded.revision || 0;
+        } catch (err) {
+          state.storageError = "private";
+          state.cards = [];
+        }
+        if (!window.indexedDB && !storageProbe()) state.storageError = "private";
+        try {
+          var raw = sessionStorage.getItem(FILTER_KEY);
+          if (raw) {
+            var filters = JSON.parse(raw);
+            state.query = filters.query || "";
+            state.typeFilter = filters.typeFilter || "all";
+            state.statusFilter = filters.statusFilter || "all";
+          }
+        } catch (err) {}
+        try { state.hideHint = localStorage.getItem(HINT_KEY) === "1"; } catch (err) {}
+        if (isStandalone()) state.hideHint = true;
+        state.ready = true;
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+        registerSw();
+        render();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
