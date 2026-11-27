@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="在手機上練習英文單字與句型。資料存在這台裝置，可離線複習。">
-  <meta name="theme-color" content="#146b4a">
+  <meta name="theme-color" content="#0b7a49">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="字卡">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="format-detection" content="telephone=no">
   <title>字卡 — 英文單字與句型</title>
   <link rel="manifest" href="./manifest.json">
@@ -16,44 +16,32 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <style>
     :root {
-      --bg: #f3ecdf;
-      --paper: #fffdf8;
-      --ink: #1c1915;
-      --muted: #5e564c;
-      --line: #e3d5c2;
-      --link: #146b4a;
-      --btn: #146b4a;
-      --on-btn: #f7fffb;
-      --gold: #8a4d1c;
-      --gold-btn: #8a4d1c;
-      --sea: #1e3f5c;
-      --soft: #e7f2eb;
-      --gold-soft: #f8ecdf;
-      --sea-soft: #e7eef5;
-      --danger: #8d2e2e;
-      --danger-soft: #f8e7e2;
-      --shadow: 0 12px 32px rgba(60, 40, 10, 0.08);
+      --bg: #0b7a49;
+      --bg-deep: #08643c;
+      --paper: #fffaf3;
+      --ink: #ffffff;
+      --muted: #e7fff4;
+      --line: rgba(255, 255, 255, 0.42);
+      --link: #fff3b0;
+      --card: #fffaf3;
+      --card-ink: #0c3d28;
+      --card-muted: #3f6b58;
+      --shadow: 0 12px 0 rgba(4, 62, 36, 0.16);
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111714;
-        --paper: #1b2420;
-        --ink: #f4efe6;
-        --muted: #c4beb4;
-        --line: #334038;
-        --link: #9ee0c4;
-        --btn: #1c7a52;
-        --on-btn: #f7fffb;
-        --gold: #f0bc8a;
-        --gold-btn: #a8642e;
-        --sea: #b7d0e6;
-        --soft: #1a332a;
-        --gold-soft: #33261c;
-        --sea-soft: #1b2833;
-        --danger: #ffb4aa;
-        --danger-soft: #3a221f;
-        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        --bg: #04281c;
+        --bg-deep: #021910;
+        --paper: #fffaf3;
+        --ink: #f7fffb;
+        --muted: #d7ffef;
+        --line: rgba(255, 255, 255, 0.28);
+        --link: #ffe08a;
+        --card: #0c3f2e;
+        --card-ink: #f7fffb;
+        --card-muted: #c9f3e4;
+        --shadow: 0 12px 0 rgba(0, 0, 0, 0.28);
         color-scheme: dark;
       }
     }
@@ -69,8 +57,9 @@
       min-height: 100dvh;
       background-color: var(--bg);
       background-image:
-        radial-gradient(900px 420px at 0% -10%, rgba(255, 250, 241, 0.9) 0%, transparent 55%),
-        radial-gradient(700px 380px at 100% 0%, rgba(229, 242, 234, 0.85) 0%, transparent 46%);
+        radial-gradient(520px 280px at 8% -4%, rgba(255, 255, 255, 0.18) 0%, transparent 70%),
+        radial-gradient(640px 320px at 110% 8%, rgba(255, 224, 138, 0.22) 0%, transparent 62%),
+        linear-gradient(180deg, #14945c 0%, var(--bg) 28%, var(--bg-deep) 100%);
       color: var(--ink);
       font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Heiti TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
       font-size: 17px;
@@ -80,14 +69,15 @@
     @media (prefers-color-scheme: dark) {
       body {
         background-image:
-          radial-gradient(800px 380px at 0% -10%, #1a2a22 0%, transparent 55%),
-          radial-gradient(600px 320px at 100% 0%, #18241e 0%, transparent 50%);
+          radial-gradient(520px 280px at 8% -4%, rgba(255, 255, 255, 0.06) 0%, transparent 70%),
+          radial-gradient(640px 320px at 110% 0%, rgba(255, 224, 138, 0.08) 0%, transparent 60%),
+          linear-gradient(180deg, #063828 0%, var(--bg) 32%, #021910 100%);
       }
     }
     button, a, input, textarea, label { touch-action: manipulation; }
     button, input, textarea { font: inherit; color: inherit; }
-    :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-    ::selection { background: #cfe6da; }
+    :focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; }
+    ::selection { background: #ffe08a; color: #064a30; }
     .app { width: min(100%, 520px); margin: 0 auto; min-height: 100vh; min-height: 100dvh; }
     .top {
       position: sticky;
@@ -98,31 +88,34 @@
       justify-content: space-between;
       gap: 12px;
       padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-      background: var(--bg);
+      background: #128a55;
+    }
+    @media (prefers-color-scheme: dark) {
+      .top { background: #063828; }
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: #146b4a;
-      color: #f4fff8;
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      background: var(--paper);
+      color: #0b7a49;
       display: grid;
       place-items: center;
-      font-weight: 700;
-      font-size: 22px;
+      box-shadow: 0 6px 0 rgba(4, 62, 36, 0.18);
     }
-    h1 { font-size: 22px; line-height: 1.15; margin: 0; }
+    .logo svg { width: 34px; height: 34px; display: block; }
+    h1 { font-size: 22px; line-height: 1.15; margin: 0; color: #fff; }
     .kicker { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
     .view-label { margin: 0; color: var(--muted); font-weight: 700; }
     .banner, .offline {
       margin: 0 16px 8px;
       padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--gold-soft);
-      color: var(--ink);
+      border-radius: 22px;
+      background: #fffaf3;
+      color: #0c3d28;
     }
-    main { padding: 4px 16px calc(104px + env(safe-area-inset-bottom)); }
+    main { padding: 4px 16px calc(128px + env(safe-area-inset-bottom)); }
     main:focus { outline: none; }
     body.reviewing .top { display: none; }
     body.reviewing main {
@@ -136,14 +129,16 @@
     .stack-lg { display: flex; flex-direction: column; gap: 16px; }
     .lead { margin: 0; font-size: 16px; color: var(--muted); }
     .fine { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .panel .lead, .panel .fine, .panel .meta, .dialog p, .dialog .meta { color: var(--card-muted); }
+    .panel h2, .dialog h2, .face h2 { color: var(--card-ink); }
     .btn {
       appearance: none;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
+      border: 2px solid var(--line);
+      background: transparent;
+      color: #fff;
       min-height: 52px;
       padding: 0 16px;
-      border-radius: 14px;
+      border-radius: 999px;
       font-weight: 700;
       text-decoration: none;
       display: inline-flex;
@@ -153,9 +148,23 @@
       gap: 8px;
       width: 100%;
     }
-    .btn.primary { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
-    .btn.gold { background: var(--gold-btn); border-color: var(--gold-btn); color: #fff8f3; }
-    .btn.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+    .btn.primary { background: #fffaf3; border-color: #fffaf3; color: #064a30; }
+    .btn.gold { background: #ffe08a; border-color: #ffe08a; color: #4a3208; }
+    .btn.danger { background: #ffd8d0; border-color: #ffd8d0; color: #7a1c1c; }
+    .panel .btn, .dialog .btn, .face .btn {
+      background: #fff;
+      color: #0c3d28;
+      border-color: rgba(12, 61, 40, 0.16);
+    }
+    .panel .btn.primary, .dialog .btn.primary, .face .btn.primary {
+      background: #0b7a49;
+      border-color: #0b7a49;
+      color: #fff;
+    }
+    .panel .btn.gold, .dialog .btn.gold, .face .btn.gold,
+    .btn.gold { background: #ffe08a; border-color: #ffe08a; color: #4a3208; }
+    .panel .btn.danger, .dialog .btn.danger, .face .btn.danger,
+    .btn.danger { background: #ffd8d0; border-color: #ffd8d0; color: #7a1c1c; }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.45; }
     .btn, .chip, .stats button { scroll-margin-bottom: 140px; scroll-margin-top: 88px; }
@@ -173,15 +182,18 @@
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .stats button {
-      min-height: 64px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      padding: 6px 4px;
+      min-height: 84px;
+      border-radius: 24px;
+      border: 0;
+      background: var(--card);
+      color: var(--card-ink);
+      padding: 8px 4px;
+      box-shadow: var(--shadow);
     }
     .stats strong { display: block; font-size: 20px; line-height: 1.2; }
-    .stats span { color: var(--muted); font-size: 12px; font-weight: 700; }
-    .stats button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--btn); }
+    .stats span { color: var(--card-muted); font-size: 12px; font-weight: 700; }
+    .stats button[aria-pressed="true"] { background: #ffe08a; color: #4a3208; }
+    .stats button[aria-pressed="true"] span { color: #6a4a10; }
     .filters { border: 0; margin: 0; padding: 0; }
     .filters legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -189,30 +201,38 @@
       min-height: 44px;
       padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid var(--line);
+      border: 2px solid var(--line);
       background: transparent;
+      color: #fff;
       font-weight: 700;
       width: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .chip[aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
+    .chip[aria-pressed="true"] { background: #fffaf3; border-color: #fffaf3; color: #064a30; }
     .search, input, textarea {
       width: 100%;
       min-height: 52px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--paper);
+      border-radius: 18px;
+      border: 2px solid transparent;
+      background: #fffaf3;
+      color: #0c3d28;
       padding: 12px 14px;
       font-size: 16px;
       font-weight: 450;
     }
+    .search::placeholder, input::placeholder, textarea::placeholder { color: #5d8572; }
     textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
     .field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
     .hint { color: var(--muted); font-weight: 450; font-size: 14px; }
-    .error { color: var(--danger); font-weight: 700; font-size: 14px; }
+    .error { color: #ffe08a; font-weight: 700; font-size: 14px; }
+    .panel .error, .dialog .error, .face .error { color: #9a3412; }
     .item, .panel, .face {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 20px;
+      background: var(--card);
+      color: var(--card-ink);
+      border: 0;
+      border-radius: 28px;
       box-shadow: var(--shadow);
     }
     .item { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -224,7 +244,10 @@
       gap: 6px;
       border-radius: 12px;
     }
-    .open-label { color: var(--link); font-weight: 700; }
+    .open-label { color: #0b7a49; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    @media (prefers-color-scheme: dark) {
+      .open-label { color: #ffe08a; }
+    }
     .row-between { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
     .badge {
       display: inline-flex;
@@ -235,9 +258,9 @@
       font-size: 13px;
       font-weight: 700;
     }
-    .badge.word, .badge.new { background: var(--sea-soft); color: var(--sea); }
-    .badge.pattern, .badge.learning { background: var(--gold-soft); color: var(--gold); }
-    .badge.mastered { background: var(--soft); color: var(--link); }
+    .badge.word, .badge.new { background: #d9f5ea; color: #0b5a3c; }
+    .badge.pattern, .badge.learning { background: #ffe4b8; color: #6a3e08; }
+    .badge.mastered { background: #fff3a3; color: #6a4a00; }
     .item-front, .prompt {
       font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
       font-size: 28px;
@@ -249,7 +272,7 @@
     .item-meaning { margin: 0; }
     .item-example, .example {
       margin: 0;
-      color: var(--muted);
+      color: var(--card-muted);
       overflow-wrap: anywhere;
     }
     .item-example {
@@ -258,26 +281,29 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .meta { margin: 0; color: var(--muted); font-size: 14px; }
+    .meta { margin: 0; color: var(--card-muted); font-size: 14px; }
+    .review-top .meta { color: var(--muted); }
     .panel { padding: 16px; }
     .segment { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .seg {
       min-height: 52px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
+      border-radius: 999px;
+      border: 2px solid transparent;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       font-weight: 700;
-      background: var(--paper);
+      background: var(--card);
+      color: var(--card-ink);
     }
     .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .seg.is-selected { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }
+    .seg.is-selected { background: #ffe08a; border-color: #ffe08a; color: #4a3208; }
     .pos-chip { width: auto; min-height: 44px; }
     .review-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .review-top .btn { width: auto; min-width: 88px; }
-    .progress-track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
-    .progress-track span { display: block; height: 100%; background: var(--btn); }
+    .progress-track { height: 12px; background: rgba(255, 255, 255, 0.28); border-radius: 99px; overflow: hidden; }
+    .progress-track span { display: block; height: 100%; background: #ffe08a; }
     .flipper { display: grid; }
     .face {
       grid-area: 1 / 1;
@@ -292,27 +318,35 @@
     .face.back { opacity: 0; transform: rotateY(88deg); pointer-events: none; }
     .flipper.is-flipped .face.front { opacity: 0; transform: rotateY(-88deg); pointer-events: none; }
     .flipper.is-flipped .face.back { opacity: 1; transform: none; pointer-events: auto; }
-    .tap-hint { margin-top: auto; color: var(--muted); font-weight: 700; }
-    .meaning-lg { margin: 0; font-size: 28px; line-height: 1.35; }
+    .tap-hint { margin-top: auto; color: var(--card-muted); font-weight: 700; }
+    .meaning-lg { margin: 0; font-size: 28px; line-height: 1.35; color: var(--card-ink); }
+    .item-front, .prompt { color: var(--card-ink); }
+    .ico { display: inline-flex; width: 26px; height: 26px; flex: none; }
+    .ico svg, .hero svg, .logo svg { display: block; }
+    .ico svg { width: 100%; height: 100%; }
+    .chip .ico { width: 18px; height: 18px; }
+    .hero { display: flex; justify-content: center; }
+    .hero svg { width: min(100%, 180px); height: auto; }
     .tabbar {
       position: fixed;
       left: 50%;
-      bottom: 0;
+      bottom: 8px;
       transform: translateX(-50%);
-      width: min(100%, 520px);
+      width: min(calc(100% - 16px), 500px);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-      background: var(--paper);
-      border-top: 1px solid var(--line);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      background: #fffaf3;
+      border-radius: 30px;
+      box-shadow: 0 12px 0 rgba(4, 62, 36, 0.18);
       z-index: 6;
     }
     .tabbar a {
-      min-height: 56px;
-      border-radius: 12px;
+      min-height: 62px;
+      border-radius: 22px;
       text-decoration: none;
-      color: var(--muted);
+      color: #3d6b56;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -321,14 +355,21 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .tabbar a[aria-current="page"] { color: var(--link); background: var(--soft); }
-    .tabbar svg { width: 22px; height: 22px; }
+    .tabbar a[aria-current="page"] { color: #fff; background: #0b7a49; }
+    .tabbar svg { width: 28px; height: 28px; }
+    @media (prefers-color-scheme: dark) {
+      .tabbar { background: #063526; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35); }
+      .tabbar a { color: #d7ffef; }
+      .tabbar a[aria-current="page"] { color: #064a30; background: #fffaf3; }
+      .search, input, textarea { background: #063526; color: #f7fffb; border-color: rgba(255, 255, 255, 0.16); }
+      .search::placeholder, input::placeholder, textarea::placeholder { color: #b7e6d4; }
+    }
     .toast {
       margin: 0 16px 8px;
-      background: #1c1915;
-      color: #fffdf8;
+      background: #ffe08a;
+      color: #4a3208;
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: 999px;
       text-align: center;
       font-weight: 700;
     }
@@ -345,9 +386,9 @@
     }
     .dialog {
       width: min(100vw - 32px, 480px);
-      background: var(--paper);
-      color: var(--ink);
-      border-radius: 20px;
+      background: var(--card);
+      color: var(--card-ink);
+      border-radius: 32px;
       padding: 18px;
       box-shadow: var(--shadow);
     }
@@ -378,7 +419,7 @@
   <div class="app">
     <header class="top">
       <div class="brand">
-        <span class="logo" aria-hidden="true">字</span>
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="26" r="14" fill="#fffaf3" stroke="#0b7a49" stroke-width="2.4"/><path d="M24 12c6-8 14-3 11 4-6 1-11 0-11-4z" fill="#7dce63" stroke="#0b7a49" stroke-width="2"/><circle cx="19" cy="25" r="2" fill="#0b7a49"/><circle cx="29" cy="25" r="2" fill="#0b7a49"/><path d="M20 31c2.4 2.2 5.6 2.2 8 0" stroke="#0b7a49" stroke-width="2" stroke-linecap="round"/></svg></span>
         <div>
           <p class="kicker">英文單字與句型</p>
           <h1>字卡</h1>
@@ -394,19 +435,19 @@
     </main>
     <nav class="tabbar" id="tabbar" aria-label="主要">
       <a href="#/" data-tab="browse">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="18" height="22" rx="6" fill="currentColor" opacity="0.35"/><path fill="currentColor" fill-rule="evenodd" d="M18 8h20a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6zm4 8h12v3H22v-3zm0 6h8v3h-8v-3z"/></svg>
         瀏覽
       </a>
       <a href="#/review" data-tab="review">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="5" width="12" height="14" rx="2"/><path d="M9 9h6M9 13h4"/></svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M14 8h20a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6zm4 10h12v3H18v-3zm0 6h8v3h-8v-3z"/><path fill="currentColor" d="M30 34c5 2 10 6 6 10-5-1-8-5-6-10z"/></svg>
         複習
       </a>
       <a href="#/new" data-tab="new">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm-2.2 8h4.4v7.6H34v4.4h-7.8V34h-4.4v-7.8H14v-4.4h7.8V14z"/></svg>
         新增
       </a>
       <a href="#/backup" data-tab="backup">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M18 30h16c4 0 7-3 7-6.5S36.5 17 33 17c-.4-5-4.4-9-9.2-9-4.2 0-7.7 2.8-8.8 6.6C11 15.2 8 18.4 8 22.5 8 26.6 11.4 30 16 30h2zm8-2 5-6h-3.2V14h-3.6v8H21l5 6z"/></svg>
         備份
       </a>
     </nav>
@@ -481,6 +522,59 @@
           else node.appendChild(child);
         });
         return node;
+      }
+
+      var ICONS = {
+        plus: '<svg viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm-2.2 8h4.4v7.6H34v4.4h-7.8V34h-4.4v-7.8H14v-4.4h7.8V14z"/></svg>',
+        check: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="currentColor" opacity=".22"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        star: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M24 6l5.2 11.2L41 19l-8.8 8.2L34.4 40 24 33.8 13.6 40l2.2-12.8L7 19l11.8-1.8z"/></svg>',
+        trash: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M18 18h12l-1 18a3 3 0 0 1-3 2.8h-4a3 3 0 0 1-3-2.8z"/><path d="M15 18h18M20 12h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+        pencil: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M30 8l10 10L22 36h-10V26z"/></svg>',
+        seed: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M22 20h4v22h-4z"/><path fill="currentColor" d="M24 24c10-2 16-14 12-20-10 1-16 10-12 20z"/><path fill="currentColor" d="M24 26C14 24 8 14 10 8c10 2 16 10 14 18z"/></svg>',
+        eye: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M6 24s7-12 18-12 18 12 18 12-7 12-18 12S6 24 6 24z" opacity=".25"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>',
+        left: '<svg viewBox="0 0 48 48"><path d="M30 12L16 24l14 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        right: '<svg viewBox="0 0 48 48"><path d="M18 12l14 12-14 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        close: '<svg viewBox="0 0 48 48"><path d="M16 16l16 16M32 16L16 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
+        share: '<svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="5" fill="currentColor"/><circle cx="32" cy="14" r="5" fill="currentColor"/><circle cx="32" cy="34" r="5" fill="currentColor"/><path d="M20 22l8-6M21 26l8 6" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+        copy: '<svg viewBox="0 0 48 48"><rect x="18" y="10" width="18" height="22" rx="4" fill="currentColor"/><path d="M14 18h-2a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-2" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+        cards: '<svg viewBox="0 0 48 48"><rect x="8" y="16" width="18" height="22" rx="6" fill="currentColor" opacity=".35"/><rect x="18" y="8" width="20" height="24" rx="6" fill="currentColor"/></svg>',
+        word: '<svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="32" rx="8" fill="currentColor" opacity=".2"/><path d="M18 32l6-16 6 16M20.5 26h7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        pattern: '<svg viewBox="0 0 48 48"><path d="M8 16h12M28 16h12M8 32h32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
+        spark: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M24 4l3.2 12.2L40 20l-12.8 3.6L24 36l-3.2-12.4L8 20l12.8-3.8z"/></svg>'
+      };
+
+      function ico(name) {
+        var span = document.createElement("span");
+        span.className = "ico";
+        span.setAttribute("aria-hidden", "true");
+        span.innerHTML = ICONS[name] || "";
+        return span;
+      }
+
+      function withIco(name, label) {
+        return [ico(name), document.createTextNode(label)];
+      }
+
+      function mascot(mood) {
+        var wrap = document.createElement("div");
+        wrap.className = "hero";
+        wrap.setAttribute("aria-hidden", "true");
+        var party = mood === "party";
+        wrap.innerHTML = '<svg viewBox="0 0 180 156">' +
+          '<ellipse cx="90" cy="146" rx="40" ry="7" fill="#064a30" opacity="0.2"/>' +
+          (party ? '<path fill="#ffe08a" d="M28 28l4 10 10 2-8 6 3 10-9-6-9 6 3-10-8-6 10-2 4-10z"/><path fill="#fff" d="M150 22l3 7 7 1-6 4 2 7-6-4-6 4 2-7-6-4 7-1 3-7z"/>' : '<circle cx="36" cy="40" r="6" fill="#ffe08a"/><circle cx="148" cy="48" r="4" fill="#fff"/>') +
+          '<circle cx="90" cy="78" r="48" fill="#fffaf3" stroke="#0b7a49" stroke-width="3"/>' +
+          '<path d="M90 34c16-18 34-6 26 8-14 4-26 0-26-8z" fill="#7dce63" stroke="#0b7a49" stroke-width="3"/>' +
+          (party
+            ? '<path d="M70 72c4 4 8 4 10 0M100 72c4 4 8 4 10 0" fill="none" stroke="#0b7a49" stroke-width="3" stroke-linecap="round"/>'
+            : '<circle cx="72" cy="74" r="6" fill="#0b7a49"/><circle cx="108" cy="74" r="6" fill="#0b7a49"/><circle cx="74" cy="72" r="2" fill="#fff"/><circle cx="110" cy="72" r="2" fill="#fff"/>') +
+          '<circle cx="58" cy="90" r="6" fill="#ffb7c5"/><circle cx="122" cy="90" r="6" fill="#ffb7c5"/>' +
+          '<path d="M74 98c8 12 24 12 32 0" fill="none" stroke="#0b7a49" stroke-width="3" stroke-linecap="round"/>' +
+          (party
+            ? '<path fill="#ffe08a" stroke="#0b7a49" stroke-width="2" d="M90 118l3 7 7 1-6 4 2 7-6-4-6 4 2-7-6-4 7-1 3-7z"/>'
+            : '<rect x="72" y="112" width="36" height="24" rx="6" fill="#ffe08a" stroke="#0b7a49" stroke-width="2"/><path d="M80 122h20M80 128h14" stroke="#0b7a49" stroke-width="2" stroke-linecap="round"/>') +
+          '</svg>';
+        return wrap;
       }
 
       function cssEscape(value) {
@@ -751,19 +845,20 @@
       function installCard() {
         if (state.hideHint || isStandalone()) return null;
         var kids = [h("p", { class: "lead" }, installText())];
-        if (state.installEvent) kids.push(h("button", { type: "button", class: "btn primary", dataset: { action: "install" } }, "安裝到手機"));
-        kids.push(h("button", { type: "button", class: "btn", dataset: { action: "dismiss-hint" } }, "知道了"));
+        if (state.installEvent) kids.push(h("button", { type: "button", class: "btn primary", dataset: { action: "install" } }, withIco("spark", "安裝到手機")));
+        kids.push(h("button", { type: "button", class: "btn", dataset: { action: "dismiss-hint" } }, withIco("check", "知道了")));
         return h("section", { class: "panel stack" }, kids);
       }
 
-      function chip(action, value, pressed, label) {
+      function chip(action, value, pressed, label, icon) {
+        var kids = icon ? [ico(icon), label] : [label];
         return h("button", {
           type: "button",
           class: "chip",
           "aria-pressed": pressed ? "true" : "false",
           "data-focus": action + "-" + value,
           dataset: { action: action, value: value }
-        }, label);
+        }, kids);
       }
 
       function cardNode(card) {
@@ -777,9 +872,9 @@
             h("p", { class: "item-meaning" }, card.meaning),
             h("p", { class: "item-example", lang: "en" }, card.example),
             h("p", { class: "meta" }, metaLine(card)),
-            h("span", { class: "open-label" }, "編輯")
+            h("span", { class: "open-label" }, [ico("pencil"), " 編輯"])
           ]),
-          h("button", { type: "button", class: "btn danger", dataset: { action: "ask-delete", cardId: card.id } }, "刪除")
+          h("button", { type: "button", class: "btn danger", dataset: { action: "ask-delete", cardId: card.id } }, withIco("trash", "刪除"))
         ]);
       }
 
@@ -800,7 +895,7 @@
         host.replaceChildren();
         if (!items.length) {
           host.appendChild(h("p", { class: "empty-inline" }, "沒有符合的字卡。換個關鍵字，或清除篩選。"));
-          host.appendChild(h("button", { type: "button", class: "btn", "data-focus": "clear-filters", dataset: { action: "clear-filters" } }, "清除篩選"));
+          host.appendChild(h("button", { type: "button", class: "btn", "data-focus": "clear-filters", dataset: { action: "clear-filters" } }, withIco("close", "清除篩選")));
           return;
         }
         items.forEach(function (card) { host.appendChild(cardNode(card)); });
@@ -813,18 +908,19 @@
         if (hint) parts.push(hint);
         if (!state.cards.length) {
           parts.push(h("section", { class: "stack-lg" }, [
+            mascot("hello"),
             h("h2", null, "還沒有字卡"),
             h("p", { class: "lead" }, "加一張今天想記的單字，或一段還沒用順的句型。資料只會留在這台手機。"),
-            h("a", { class: "btn primary", href: "#/new" }, "新增第一張"),
-            h("button", { type: "button", class: "btn", dataset: { action: "samples" } }, "載入範例")
+            h("a", { class: "btn primary", href: "#/new" }, withIco("plus", "新增第一張")),
+            h("button", { type: "button", class: "btn", dataset: { action: "samples" } }, withIco("seed", "載入範例"))
           ]));
           return h("div", { class: "stack-lg" }, parts);
         }
         parts.push(h("div", { class: "stats" }, [
-          statButton("all", counts.all, "全部"),
-          statButton("new", counts.new, "新卡片"),
-          statButton("learning", counts.learning, "學習中"),
-          statButton("mastered", counts.mastered, "已掌握")
+          statButton("all", counts.all, "全部", "cards"),
+          statButton("new", counts.new, "新卡片", "spark"),
+          statButton("learning", counts.learning, "學習中", "eye"),
+          statButton("mastered", counts.mastered, "已掌握", "star")
         ]));
         parts.push(h("label", { class: "field" }, [
           "搜尋",
@@ -840,19 +936,19 @@
         parts.push(h("fieldset", { class: "filters" }, [
           h("legend", null, "類型"),
           h("div", { class: "chips" }, [
-            chip("filter-type", "all", state.typeFilter === "all", "全部"),
-            chip("filter-type", "word", state.typeFilter === "word", "單字"),
-            chip("filter-type", "pattern", state.typeFilter === "pattern", "句型")
+            chip("filter-type", "all", state.typeFilter === "all", "全部", "cards"),
+            chip("filter-type", "word", state.typeFilter === "word", "單字", "word"),
+            chip("filter-type", "pattern", state.typeFilter === "pattern", "句型", "pattern")
           ])
         ]));
         parts.push(h("fieldset", { class: "filters" }, [
           h("legend", null, "狀態"),
           h("div", { class: "chips" }, [
-            chip("filter-status", "all", state.statusFilter === "all", "全部"),
-            chip("filter-status", "new", state.statusFilter === "new", "新卡片"),
-            chip("filter-status", "learning", state.statusFilter === "learning", "學習中"),
-            chip("filter-status", "mastered", state.statusFilter === "mastered", "已掌握"),
-            chip("filter-status", "unmastered", state.statusFilter === "unmastered", "未掌握")
+            chip("filter-status", "all", state.statusFilter === "all", "全部", "cards"),
+            chip("filter-status", "new", state.statusFilter === "new", "新卡片", "spark"),
+            chip("filter-status", "learning", state.statusFilter === "learning", "學習中", "eye"),
+            chip("filter-status", "mastered", state.statusFilter === "mastered", "已掌握", "star"),
+            chip("filter-status", "unmastered", state.statusFilter === "unmastered", "未掌握", "check")
           ])
         ]));
         parts.push(h("p", { id: "result-count", class: "fine", "aria-live": "polite" }, ""));
@@ -862,13 +958,13 @@
         return h("div", { class: "stack-lg" }, parts);
       }
 
-      function statButton(value, count, label) {
+      function statButton(value, count, label, icon) {
         return h("button", {
           type: "button",
           "aria-pressed": state.statusFilter === value ? "true" : "false",
           "data-focus": "filter-status-" + value,
           dataset: { action: "filter-status", value: value }
-        }, [h("strong", null, String(count)), h("span", null, label)]);
+        }, [ico(icon), h("strong", null, String(count)), h("span", null, label)]);
       }
 
       function formValues(existing) {
@@ -896,8 +992,8 @@
           h("fieldset", { class: "filters" }, [
             h("legend", null, "類型"),
             h("div", { class: "segment" }, [
-              segLabel("word", values.cardType, "單字"),
-              segLabel("pattern", values.cardType, "句型")
+              segLabel("word", values.cardType, "單字", "word"),
+              segLabel("pattern", values.cardType, "句型", "pattern")
             ]),
             fieldError("cardType")
           ]),
@@ -957,22 +1053,23 @@
             h("p", { class: "meta" }, "狀態：" + (STATUS[existing.status] || "新卡片")),
             h("p", { class: "meta" }, metaLine(existing)),
             h("p", { class: "meta" }, "建立於 " + (formatTime(existing.createdAt) || "—")),
-            h("button", { type: "button", class: "btn", dataset: { action: "mark", kind: "reviewed", cardId: existing.id } }, "標記已複習"),
-            h("button", { type: "button", class: "btn gold", dataset: { action: "mark", kind: "mastered", cardId: existing.id } }, "標記已掌握"),
-            existing.status === "mastered" ? h("button", { type: "button", class: "btn", dataset: { action: "mark", kind: "reopen", cardId: existing.id } }, "改回未掌握") : null
+            h("button", { type: "button", class: "btn", dataset: { action: "mark", kind: "reviewed", cardId: existing.id } }, withIco("check", "標記已複習")),
+            h("button", { type: "button", class: "btn gold", dataset: { action: "mark", kind: "mastered", cardId: existing.id } }, withIco("star", "標記已掌握")),
+            existing.status === "mastered" ? h("button", { type: "button", class: "btn", dataset: { action: "mark", kind: "reopen", cardId: existing.id } }, withIco("spark", "改回未掌握")) : null
           ]) : null,
-          existing ? h("button", { type: "button", class: "btn danger", dataset: { action: "ask-delete", cardId: existing.id } }, "刪除這張卡片") : null,
+          existing ? h("button", { type: "button", class: "btn danger", dataset: { action: "ask-delete", cardId: existing.id } }, withIco("trash", "刪除這張卡片")) : null,
           h("div", { class: "form-actions" }, [
-            h("button", { type: "submit", class: "btn primary" }, "儲存"),
-            h("button", { type: "button", class: "btn", dataset: { action: "cancel" } }, "取消")
+            h("button", { type: "submit", class: "btn primary" }, withIco("check", "儲存")),
+            h("button", { type: "button", class: "btn", dataset: { action: "cancel" } }, withIco("close", "取消"))
           ])
         ]);
         return view;
       }
 
-      function segLabel(value, current, label) {
+      function segLabel(value, current, label, icon) {
         return h("label", { class: "seg" + (current === value ? " is-selected" : "") }, [
           h("input", { type: "radio", name: "cardType", value: value, checked: current === value }),
+          icon ? ico(icon) : null,
           label
         ]);
       }
@@ -992,7 +1089,7 @@
           if (s.mastered) text += "，其中 " + s.mastered + " 次標成已掌握";
           text += "。";
         }
-        return h("section", { class: "panel" }, [h("h2", null, "這輪複習完成"), h("p", null, text)]);
+        return h("section", { class: "panel stack" }, [mascot("party"), h("h2", null, "這輪複習完成"), h("p", null, text)]);
       }
 
       function renderSetup() {
@@ -1003,8 +1100,8 @@
           h("h2", null, "開始複習"),
           h("p", { class: "lead" }, "先看正面的英文，想得起來再翻面。預設只練尚未掌握的卡片，順序會打亂。"),
           h("div", { class: "segment", id: "scope-segment" }, [
-            scopeLabel("unmastered", true, "尚未掌握"),
-            scopeLabel("all", false, "全部卡片")
+            scopeLabel("unmastered", true, "尚未掌握", "spark"),
+            scopeLabel("all", false, "全部卡片", "cards")
           ]),
           h("p", { id: "scope-hint", class: "fine" }, count ? "會隨機抽出 " + count + " 張。" : "這個範圍裡目前沒有卡片。"),
           h("button", {
@@ -1013,13 +1110,14 @@
             class: "btn primary",
             disabled: count === 0,
             dataset: { action: "start-review" }
-          }, "開始複習")
+          }, withIco("spark", "開始複習"))
         ]);
       }
 
-      function scopeLabel(value, selected, label) {
+      function scopeLabel(value, selected, label, icon) {
         return h("label", { class: "seg" + (selected ? " is-selected" : "") }, [
           h("input", { type: "radio", name: "scope", value: value, checked: selected }),
+          icon ? ico(icon) : null,
           label
         ]);
       }
@@ -1036,7 +1134,7 @@
         }, [
           h("span", { class: "badge " + card.cardType }, TYPE[card.cardType] || "單字"),
           h("span", { class: "prompt", lang: "en" }, card.front),
-          h("span", { class: "tap-hint" }, "點一下看意思")
+          h("span", { class: "tap-hint" }, [ico("eye"), " 點一下看意思"])
         ]);
         var backKids = [
           h("span", { class: "badge " + (card.status || "new") }, STATUS[card.status] || "新卡片"),
@@ -1047,12 +1145,12 @@
         if (card.partOfSpeech) backKids.push(h("p", { class: "meta" }, "詞性：" + card.partOfSpeech));
         if (card.note) backKids.push(h("p", { class: "meta" }, "備註：" + card.note));
         backKids.push(h("p", { class: "meta" }, metaLine(card)));
-        backKids.push(h("button", { type: "button", class: "btn", dataset: { action: "flip" } }, "看正面"));
-        backKids.push(h("a", { class: "btn", href: "#/edit/" + encodeURIComponent(card.id) }, "編輯這張"));
+        backKids.push(h("button", { type: "button", class: "btn", dataset: { action: "flip" } }, withIco("cards", "看正面")));
+        backKids.push(h("a", { class: "btn", href: "#/edit/" + encodeURIComponent(card.id) }, withIco("pencil", "編輯這張")));
         var back = h("div", { class: "face back", "aria-hidden": "true", dataset: { action: "flip" } }, backKids);
         return h("div", { class: "stack-lg" }, [
           h("div", { class: "review-top" }, [
-            h("button", { type: "button", class: "btn", dataset: { action: "end-review" } }, "結束"),
+            h("button", { type: "button", class: "btn", dataset: { action: "end-review" } }, withIco("close", "結束")),
             h("p", { class: "meta" }, "第 " + (index + 1) + " 張，共 " + total + " 張")
           ]),
           h("div", { class: "progress-track", role: "progressbar", "aria-valuemin": "1", "aria-valuemax": String(total), "aria-valuenow": String(index + 1) }, [
@@ -1061,11 +1159,11 @@
           h("div", { class: "flipper" + (state.review.flipped ? " is-flipped" : "") }, [front, back]),
           h("div", { class: "stack" }, [
             h("div", { class: "row-2" }, [
-              h("button", { type: "button", class: "btn", disabled: index === 0, dataset: { action: "step", delta: "-1" } }, "上一張"),
-              h("button", { type: "button", class: "btn", dataset: { action: "step", delta: "1" } }, index === total - 1 ? "結束這輪" : "下一張")
+              h("button", { type: "button", class: "btn", disabled: index === 0, dataset: { action: "step", delta: "-1" } }, withIco("left", "上一張")),
+              h("button", { type: "button", class: "btn", dataset: { action: "step", delta: "1" } }, withIco("right", index === total - 1 ? "結束這輪" : "下一張"))
             ]),
-            h("button", { type: "button", class: "btn gold", dataset: { action: "mark", kind: "mastered", cardId: card.id } }, "標記已掌握"),
-            h("button", { type: "button", class: "btn primary", dataset: { action: "mark", kind: "reviewed", cardId: card.id } }, "標記已複習")
+            h("button", { type: "button", class: "btn gold", dataset: { action: "mark", kind: "mastered", cardId: card.id } }, withIco("star", "標記已掌握")),
+            h("button", { type: "button", class: "btn primary", dataset: { action: "mark", kind: "reviewed", cardId: card.id } }, withIco("check", "標記已複習"))
           ])
         ]);
       }
@@ -1103,19 +1201,20 @@
           preview = h("section", { class: "panel stack" }, [
             h("h2", null, "準備匯入"),
             h("p", null, "讀到 " + state.importPreview.cards.length + " 張。 " + skipped),
-            h("button", { type: "button", class: "btn primary", dataset: { action: "import-merge" } }, "合併到現有字卡"),
-            h("button", { type: "button", class: "btn danger", dataset: { action: "import-replace" } }, state.confirmReplace ? "再按一次，取代全部" : "用這份備份取代全部"),
-            h("button", { type: "button", class: "btn", dataset: { action: "import-cancel" } }, "取消匯入")
+            h("button", { type: "button", class: "btn primary", dataset: { action: "import-merge" } }, withIco("plus", "合併到現有字卡")),
+            h("button", { type: "button", class: "btn danger", dataset: { action: "import-replace" } }, withIco("spark", state.confirmReplace ? "再按一次，取代全部" : "用這份備份取代全部")),
+            h("button", { type: "button", class: "btn", dataset: { action: "import-cancel" } }, withIco("close", "取消匯入"))
           ]);
         }
         return h("div", { class: "stack-lg" }, [
           h("h2", null, "備份"),
           h("p", { class: "lead" }, "字卡只存在這台手機的瀏覽器裡。清除網站資料或換手機之前，先匯出一份 JSON。"),
           h("p", { class: "fine" }, "目前 " + state.cards.length + " 張。"),
-          h("button", { type: "button", class: "btn primary", dataset: { action: "export-share" } }, "匯出並分享"),
-          h("button", { type: "button", class: "btn", dataset: { action: "export-copy" } }, "複製 JSON"),
+          h("button", { type: "button", class: "btn primary", dataset: { action: "export-share" } }, withIco("share", "匯出並分享")),
+          h("button", { type: "button", class: "btn", dataset: { action: "export-copy" } }, withIco("copy", "複製 JSON")),
           state.exportJson ? h("textarea", { class: "export-box", readOnly: true, "aria-label": "備份 JSON" }, []) : null,
           h("label", { class: "btn file-btn" }, [
+            ico("cards"),
             "選擇 JSON 檔",
             h("input", { id: "import-file", type: "file", accept: "application/json,.json,text/plain", "aria-label": "選擇 JSON 檔" })
           ]),
@@ -1123,10 +1222,10 @@
             "或貼上 JSON",
             h("textarea", { id: "import-text", rows: "5", placeholder: "{ \"cards\": [ … ] }" })
           ]),
-          h("button", { type: "button", class: "btn", dataset: { action: "import-paste" } }, "解析貼上的內容"),
+          h("button", { type: "button", class: "btn", dataset: { action: "import-paste" } }, withIco("check", "解析貼上的內容")),
           preview,
-          h("button", { type: "button", class: "btn", dataset: { action: "samples" } }, "載入範例單字與句型"),
-          state.installEvent ? h("button", { type: "button", class: "btn primary", dataset: { action: "install" } }, "安裝到手機") : null
+          h("button", { type: "button", class: "btn", dataset: { action: "samples" } }, withIco("seed", "載入範例單字與句型")),
+          state.installEvent ? h("button", { type: "button", class: "btn primary", dataset: { action: "install" } }, withIco("spark", "安裝到手機")) : null
         ]);
       }
 
@@ -1341,10 +1440,11 @@
         if (!card) return;
         var root = document.getElementById("modal");
         var dialog = h("div", { class: "dialog stack", role: "dialog", "aria-modal": "true", "aria-labelledby": "delete-title" }, [
+          mascot("hello"),
           h("h2", { id: "delete-title", tabindex: "-1" }, "刪除這張卡片？"),
           h("p", null, "「" + card.front + "」會從這台手機移除。"),
-          h("button", { type: "button", class: "btn danger", dataset: { action: "confirm-delete", cardId: id } }, "刪除"),
-          h("button", { type: "button", class: "btn", dataset: { action: "close-modal" } }, "取消")
+          h("button", { type: "button", class: "btn danger", dataset: { action: "confirm-delete", cardId: id } }, withIco("trash", "刪除")),
+          h("button", { type: "button", class: "btn", dataset: { action: "close-modal" } }, withIco("close", "取消"))
         ]);
         root.replaceChildren(h("div", { class: "modal-backdrop", dataset: { action: "close-backdrop" } }, [dialog]));
         root.hidden = false;

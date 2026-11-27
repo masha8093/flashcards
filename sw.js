@@ -1,5 +1,5 @@
 /* Offline shell for the flashcard PWA. Bump CACHE when shipped files change. */
-var CACHE = "zh-flashcards-v3";
+var CACHE = "zh-flashcards-v4";
 var ASSETS = [
   "./",
   "./index.html",
