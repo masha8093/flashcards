@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="在手機上練習英文單字與句型。資料存在這台裝置，可離線複習。">
-  <meta name="theme-color" content="#0b7a49">
+  <meta name="theme-color" content="#1f2d4d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1628" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="字卡">
@@ -16,32 +17,38 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <style>
     :root {
-      --bg: #0b7a49;
-      --bg-deep: #08643c;
-      --paper: #fffaf3;
-      --ink: #ffffff;
-      --muted: #e7fff4;
-      --line: rgba(255, 255, 255, 0.42);
-      --link: #fff3b0;
-      --card: #fffaf3;
-      --card-ink: #0c3d28;
-      --card-muted: #3f6b58;
-      --shadow: 0 12px 0 rgba(4, 62, 36, 0.16);
+      --bg: #f7f3ea;
+      --bg-deep: #efeae0;
+      --navy: #1f2d4d;
+      --ivory: #f7f3ea;
+      --paper: #fbf9f4;
+      --ink: #1f2d4d;
+      --muted: #3e4d6e;
+      --line: rgba(31, 45, 77, 0.18);
+      --link: #1f2d4d;
+      --card: #fbf9f4;
+      --card-ink: #1f2d4d;
+      --card-muted: #4d5b78;
+      --accent: #1f2d4d;
+      --shadow: 0 10px 28px rgba(31, 45, 77, 0.08);
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #04281c;
-        --bg-deep: #021910;
-        --paper: #fffaf3;
-        --ink: #f7fffb;
-        --muted: #d7ffef;
-        --line: rgba(255, 255, 255, 0.28);
-        --link: #ffe08a;
-        --card: #0c3f2e;
-        --card-ink: #f7fffb;
-        --card-muted: #c9f3e4;
-        --shadow: 0 12px 0 rgba(0, 0, 0, 0.28);
+        --bg: #0e1628;
+        --bg-deep: #0a1020;
+        --navy: #1f2d4d;
+        --ivory: #f7f3ea;
+        --paper: #f7f3ea;
+        --ink: #f7f3ea;
+        --muted: #d9d3c5;
+        --line: rgba(247, 243, 234, 0.35);
+        --link: #f7f3ea;
+        --card: #f7f3ea;
+        --card-ink: #1f2d4d;
+        --card-muted: #3e4d6e;
+        --accent: #1f2d4d;
+        --shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
         color-scheme: dark;
       }
     }
@@ -57,9 +64,7 @@
       min-height: 100dvh;
       background-color: var(--bg);
       background-image:
-        radial-gradient(520px 280px at 8% -4%, rgba(255, 255, 255, 0.18) 0%, transparent 70%),
-        radial-gradient(640px 320px at 110% 8%, rgba(255, 224, 138, 0.22) 0%, transparent 62%),
-        linear-gradient(180deg, #14945c 0%, var(--bg) 28%, var(--bg-deep) 100%);
+        linear-gradient(180deg, #f7f3ea 0%, #f3eee4 100%);
       color: var(--ink);
       font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Heiti TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
       font-size: 17px;
@@ -69,15 +74,13 @@
     @media (prefers-color-scheme: dark) {
       body {
         background-image:
-          radial-gradient(520px 280px at 8% -4%, rgba(255, 255, 255, 0.06) 0%, transparent 70%),
-          radial-gradient(640px 320px at 110% 0%, rgba(255, 224, 138, 0.08) 0%, transparent 60%),
-          linear-gradient(180deg, #063828 0%, var(--bg) 32%, #021910 100%);
+          linear-gradient(180deg, #121a2e 0%, #0e1628 100%);
       }
     }
     button, a, input, textarea, label { touch-action: manipulation; }
     button, input, textarea { font: inherit; color: inherit; }
-    :focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; }
-    ::selection { background: #ffe08a; color: #064a30; }
+    :focus-visible { outline: 3px solid #1f2d4d; outline-offset: 2px; }
+    ::selection { background: #d9deea; color: #1f2d4d; }
     .app { width: min(100%, 520px); margin: 0 auto; min-height: 100vh; min-height: 100dvh; }
     .top {
       position: sticky;
@@ -88,32 +91,68 @@
       justify-content: space-between;
       gap: 12px;
       padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-      background: #128a55;
+      background: #1f2d4d;
     }
     @media (prefers-color-scheme: dark) {
-      .top { background: #063828; }
+      .top { background: #0e1628; }
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 18px;
-      background: var(--paper);
-      color: #0b7a49;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: transparent;
+      color: #f7f3ea;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 0 rgba(4, 62, 36, 0.18);
+      border: 1px solid rgba(247, 243, 234, 0.45);
+    }
+    .syn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .syn-chip, .suggest-chip, .suggest-new {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(31, 45, 77, 0.22);
+      background: transparent;
+      color: #1f2d4d;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .suggest-chip, .suggest-new { min-height: 40px; padding: 0 10px; }
+    .syn-x {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      min-width: 28px;
+      min-height: 28px;
+      padding: 0;
+      font: inherit;
+    }
+    .suggest-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .empty-mark { width: 64px; height: 64px; color: #1f2d4d; }
+    @media (prefers-color-scheme: dark) {
+      .empty-mark { color: #f7f3ea; }
+      .syn-chip, .suggest-chip, .suggest-new { color: #f7f3ea; border-color: rgba(247, 243, 234, 0.4); }
+      .item .syn-chip, .face .syn-chip, .face .suggest-chip, .face .suggest-new, .panel .syn-chip {
+        color: #1f2d4d;
+        border-color: rgba(31, 45, 77, 0.22);
+      }
     }
     .logo svg { width: 34px; height: 34px; display: block; }
-    h1 { font-size: 22px; line-height: 1.15; margin: 0; color: #fff; }
-    .kicker { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
-    .view-label { margin: 0; color: var(--muted); font-weight: 700; }
+    h1 { font-size: 22px; line-height: 1.15; margin: 0; color: var(--ink); }
+    .top h1, .top .kicker, .top .view-label { color: #f7f3ea; }
+    .kicker { margin: 0; color: rgba(247, 243, 234, 0.78); font-size: 12px; font-weight: 650; letter-spacing: 0.08em; }
+    .view-label { margin: 0; font-weight: 650; }
     .banner, .offline {
       margin: 0 16px 8px;
       padding: 12px 14px;
-      border-radius: 22px;
-      background: #fffaf3;
-      color: #0c3d28;
+      border-radius: 10px;
+      background: #fbf9f4;
+      color: #1f2d4d;
+      border: 1px solid rgba(31, 45, 77, 0.12);
     }
     main { padding: 4px 16px calc(128px + env(safe-area-inset-bottom)); }
     main:focus { outline: none; }
@@ -135,36 +174,41 @@
       appearance: none;
       border: 2px solid var(--line);
       background: transparent;
-      color: #fff;
-      min-height: 52px;
-      padding: 0 16px;
-      border-radius: 999px;
-      font-weight: 700;
+      color: var(--ink);
+      min-height: 64px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 650;
       text-decoration: none;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 8px;
+      gap: 2px;
       width: 100%;
+      line-height: 1.2;
     }
-    .btn.primary { background: #fffaf3; border-color: #fffaf3; color: #064a30; }
-    .btn.gold { background: #ffe08a; border-color: #ffe08a; color: #4a3208; }
-    .btn.danger { background: #ffd8d0; border-color: #ffd8d0; color: #7a1c1c; }
+    .btn.primary { background: #1f2d4d; border-color: #1f2d4d; color: #f7f3ea; }
+    .btn.gold { background: transparent; border-color: #1f2d4d; color: #1f2d4d; }
+    .btn.danger { background: transparent; border-color: #8c3a3a; color: #8c3a3a; }
     .panel .btn, .dialog .btn, .face .btn {
-      background: #fff;
-      color: #0c3d28;
-      border-color: rgba(12, 61, 40, 0.16);
+      background: transparent;
+      color: #1f2d4d;
+      border-color: rgba(31, 45, 77, 0.22);
     }
-    .panel .btn.primary, .dialog .btn.primary, .face .btn.primary {
-      background: #0b7a49;
-      border-color: #0b7a49;
-      color: #fff;
-    }
+    .panel .btn.primary, .dialog .btn.primary, .face .btn.primary,
+    .btn.primary { background: #1f2d4d; border-color: #1f2d4d; color: #f7f3ea; }
     .panel .btn.gold, .dialog .btn.gold, .face .btn.gold,
-    .btn.gold { background: #ffe08a; border-color: #ffe08a; color: #4a3208; }
+    .btn.gold { background: transparent; border-color: #1f2d4d; color: #1f2d4d; }
+    @media (prefers-color-scheme: dark) {
+      .btn.primary { background: #f7f3ea; border-color: #f7f3ea; color: #1f2d4d; }
+      .btn.gold { border-color: #f7f3ea; color: #f7f3ea; }
+      .panel .btn.primary, .dialog .btn.primary, .face .btn.primary { background: #1f2d4d; border-color: #1f2d4d; color: #f7f3ea; }
+      .panel .btn.gold, .dialog .btn.gold, .face .btn.gold { border-color: #1f2d4d; color: #1f2d4d; }
+    }
     .panel .btn.danger, .dialog .btn.danger, .face .btn.danger,
-    .btn.danger { background: #ffd8d0; border-color: #ffd8d0; color: #7a1c1c; }
+    .btn.danger { background: transparent; border-color: #8c3a3a; color: #8c3a3a; }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.45; }
     .btn, .chip, .stats button { scroll-margin-bottom: 140px; scroll-margin-top: 88px; }
@@ -183,7 +227,7 @@
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .stats button {
       min-height: 84px;
-      border-radius: 24px;
+      border-radius: 12px;
       border: 0;
       background: var(--card);
       color: var(--card-ink);
@@ -192,47 +236,51 @@
     }
     .stats strong { display: block; font-size: 20px; line-height: 1.2; }
     .stats span { color: var(--card-muted); font-size: 12px; font-weight: 700; }
-    .stats button[aria-pressed="true"] { background: #ffe08a; color: #4a3208; }
-    .stats button[aria-pressed="true"] span { color: #6a4a10; }
+    .stats button[aria-pressed="true"] { background: #1f2d4d; color: #f7f3ea; }
+    .stats button[aria-pressed="true"] span { color: #f7f3ea; }
     .filters { border: 0; margin: 0; padding: 0; }
     .filters legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       min-height: 44px;
       padding: 0 14px;
-      border-radius: 999px;
-      border: 2px solid var(--line);
+      border-radius: 8px;
+      border: 1px solid var(--line);
       background: transparent;
-      color: #fff;
+      color: var(--ink);
       font-weight: 700;
       width: auto;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .chip[aria-pressed="true"] { background: #fffaf3; border-color: #fffaf3; color: #064a30; }
+    .chip[aria-pressed="true"] { background: #1f2d4d; border-color: #1f2d4d; color: #f7f3ea; }
     .search, input, textarea {
       width: 100%;
       min-height: 52px;
-      border-radius: 18px;
-      border: 2px solid transparent;
-      background: #fffaf3;
-      color: #0c3d28;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 45, 77, 0.16);
+      background: #fbf9f4;
+      color: #1f2d4d;
       padding: 12px 14px;
       font-size: 16px;
       font-weight: 450;
     }
-    .search::placeholder, input::placeholder, textarea::placeholder { color: #5d8572; }
+    .search::placeholder, input::placeholder, textarea::placeholder { color: #6d7890; }
     textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
     .field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
     .hint { color: var(--muted); font-weight: 450; font-size: 14px; }
-    .error { color: #ffe08a; font-weight: 700; font-size: 14px; }
+    .error { color: #8c3a3a; font-weight: 650; font-size: 14px; }
+    @media (prefers-color-scheme: dark) {
+      .error { color: #f0c2c2; }
+      .panel .error, .dialog .error, .face .error { color: #8c3a3a; }
+    }
     .panel .error, .dialog .error, .face .error { color: #9a3412; }
     .item, .panel, .face {
       background: var(--card);
       color: var(--card-ink);
       border: 0;
-      border-radius: 28px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
     }
     .item { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -244,23 +292,22 @@
       gap: 6px;
       border-radius: 12px;
     }
-    .open-label { color: #0b7a49; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
-    @media (prefers-color-scheme: dark) {
-      .open-label { color: #ffe08a; }
-    }
+    .open-label { color: #1f2d4d; font-weight: 650; display: inline-flex; align-items: center; gap: 4px; }
+    .badge .ico { width: 16px; height: 16px; }
     .row-between { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
     .badge {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       min-height: 28px;
       padding: 0 10px;
-      border-radius: 999px;
+      border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
     }
-    .badge.word, .badge.new { background: #d9f5ea; color: #0b5a3c; }
-    .badge.pattern, .badge.learning { background: #ffe4b8; color: #6a3e08; }
-    .badge.mastered { background: #fff3a3; color: #6a4a00; }
+    .badge.word, .badge.new { background: #e7ebf4; color: #1f2d4d; }
+    .badge.pattern, .badge.learning { background: #e4e0d6; color: #1f2d4d; }
+    .badge.mastered { background: #1f2d4d; color: #f7f3ea; }
     .item-front, .prompt {
       font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
       font-size: 28px;
@@ -287,8 +334,8 @@
     .segment { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .seg {
       min-height: 52px;
-      border-radius: 999px;
-      border: 2px solid transparent;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 45, 77, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -298,12 +345,16 @@
       color: var(--card-ink);
     }
     .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .seg.is-selected { background: #ffe08a; border-color: #ffe08a; color: #4a3208; }
+    .seg.is-selected { background: #1f2d4d; border-color: #1f2d4d; color: #f7f3ea; }
     .pos-chip { width: auto; min-height: 44px; }
     .review-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .review-top .btn { width: auto; min-width: 88px; }
-    .progress-track { height: 12px; background: rgba(255, 255, 255, 0.28); border-radius: 99px; overflow: hidden; }
-    .progress-track span { display: block; height: 100%; background: #ffe08a; }
+    .progress-track { height: 3px; background: rgba(31, 45, 77, 0.12); border-radius: 99px; overflow: hidden; }
+    .progress-track span { display: block; height: 100%; background: #1f2d4d; }
+    @media (prefers-color-scheme: dark) {
+      .progress-track { background: rgba(247, 243, 234, 0.2); }
+      .progress-track span { background: #f7f3ea; }
+    }
     .flipper { display: grid; }
     .face {
       grid-area: 1 / 1;
@@ -337,39 +388,37 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-      background: #fffaf3;
-      border-radius: 30px;
-      box-shadow: 0 12px 0 rgba(4, 62, 36, 0.18);
+      background: #1f2d4d;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(14, 22, 40, 0.18);
       z-index: 6;
     }
     .tabbar a {
       min-height: 62px;
       border-radius: 22px;
       text-decoration: none;
-      color: #3d6b56;
+      color: #f7f3ea;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 650;
     }
-    .tabbar a[aria-current="page"] { color: #fff; background: #0b7a49; }
-    .tabbar svg { width: 28px; height: 28px; }
+    .tabbar a[aria-current="page"] { color: #1f2d4d; background: #f7f3ea; }
+    .tabbar svg { width: 22px; height: 22px; }
     @media (prefers-color-scheme: dark) {
-      .tabbar { background: #063526; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35); }
-      .tabbar a { color: #d7ffef; }
-      .tabbar a[aria-current="page"] { color: #064a30; background: #fffaf3; }
-      .search, input, textarea { background: #063526; color: #f7fffb; border-color: rgba(255, 255, 255, 0.16); }
-      .search::placeholder, input::placeholder, textarea::placeholder { color: #b7e6d4; }
+      .tabbar { background: #0e1628; }
+      .tabbar a { color: #f7f3ea; }
+      .tabbar a[aria-current="page"] { color: #1f2d4d; background: #f7f3ea; }
     }
     .toast {
       margin: 0 16px 8px;
-      background: #ffe08a;
-      color: #4a3208;
+      background: #1f2d4d;
+      color: #f7f3ea;
       padding: 12px 14px;
-      border-radius: 999px;
+      border-radius: 10px;
       text-align: center;
       font-weight: 700;
     }
@@ -388,7 +437,7 @@
       width: min(100vw - 32px, 480px);
       background: var(--card);
       color: var(--card-ink);
-      border-radius: 32px;
+      border-radius: 12px;
       padding: 18px;
       box-shadow: var(--shadow);
     }
@@ -419,7 +468,7 @@
   <div class="app">
     <header class="top">
       <div class="brand">
-        <span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="26" r="14" fill="#fffaf3" stroke="#0b7a49" stroke-width="2.4"/><path d="M24 12c6-8 14-3 11 4-6 1-11 0-11-4z" fill="#7dce63" stroke="#0b7a49" stroke-width="2"/><circle cx="19" cy="25" r="2" fill="#0b7a49"/><circle cx="29" cy="25" r="2" fill="#0b7a49"/><path d="M20 31c2.4 2.2 5.6 2.2 8 0" stroke="#0b7a49" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 8h8M8 12h6M8 16h4" stroke-linecap="round"/></svg></span>
         <div>
           <p class="kicker">英文單字與句型</p>
           <h1>字卡</h1>
@@ -524,23 +573,24 @@
         return node;
       }
 
+      var STROKE = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
       var ICONS = {
-        plus: '<svg viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zm-2.2 8h4.4v7.6H34v4.4h-7.8V34h-4.4v-7.8H14v-4.4h7.8V14z"/></svg>',
-        check: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="currentColor" opacity=".22"/><path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        star: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M24 6l5.2 11.2L41 19l-8.8 8.2L34.4 40 24 33.8 13.6 40l2.2-12.8L7 19l11.8-1.8z"/></svg>',
-        trash: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M18 18h12l-1 18a3 3 0 0 1-3 2.8h-4a3 3 0 0 1-3-2.8z"/><path d="M15 18h18M20 12h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
-        pencil: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M30 8l10 10L22 36h-10V26z"/></svg>',
-        seed: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M22 20h4v22h-4z"/><path fill="currentColor" d="M24 24c10-2 16-14 12-20-10 1-16 10-12 20z"/><path fill="currentColor" d="M24 26C14 24 8 14 10 8c10 2 16 10 14 18z"/></svg>',
-        eye: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M6 24s7-12 18-12 18 12 18 12-7 12-18 12S6 24 6 24z" opacity=".25"/><circle cx="24" cy="24" r="6" fill="currentColor"/></svg>',
-        left: '<svg viewBox="0 0 48 48"><path d="M30 12L16 24l14 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        right: '<svg viewBox="0 0 48 48"><path d="M18 12l14 12-14 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        close: '<svg viewBox="0 0 48 48"><path d="M16 16l16 16M32 16L16 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
-        share: '<svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="5" fill="currentColor"/><circle cx="32" cy="14" r="5" fill="currentColor"/><circle cx="32" cy="34" r="5" fill="currentColor"/><path d="M20 22l8-6M21 26l8 6" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
-        copy: '<svg viewBox="0 0 48 48"><rect x="18" y="10" width="18" height="22" rx="4" fill="currentColor"/><path d="M14 18h-2a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-2" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
-        cards: '<svg viewBox="0 0 48 48"><rect x="8" y="16" width="18" height="22" rx="6" fill="currentColor" opacity=".35"/><rect x="18" y="8" width="20" height="24" rx="6" fill="currentColor"/></svg>',
-        word: '<svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="32" rx="8" fill="currentColor" opacity=".2"/><path d="M18 32l6-16 6 16M20.5 26h7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        pattern: '<svg viewBox="0 0 48 48"><path d="M8 16h12M28 16h12M8 32h32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
-        spark: '<svg viewBox="0 0 48 48"><path fill="currentColor" d="M24 4l3.2 12.2L40 20l-12.8 3.6L24 36l-3.2-12.4L8 20l12.8-3.8z"/></svg>'
+        plus: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M12 5v14M5 12h14"/></svg>',
+        check: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M5 12.5l4.2 4.2L19 7.5"/></svg>',
+        star: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M12 4.2l1.9 4.6 5 .5-3.8 3.3 1.1 4.9L12 15.4 7.8 17.5l1.1-4.9L5.1 9.3l5-.5z"/></svg>',
+        trash: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M5 7h14M9 7V5h6v2M8 7l.8 12h6.4L16 7"/></svg>',
+        pencil: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M4 20l3.8-.8L19 8.2 15.8 5 4.6 16.2z"/></svg>',
+        seed: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M12 21V11M12 13c4-1 7-6 5-9-4 0-7 4-5 9zM12 14c-4-.4-7-4-6-7 4 .4 7 4 6 7z"/></svg>',
+        eye: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.2"/></svg>',
+        left: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M14 6l-6 6 6 6"/></svg>',
+        right: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M10 6l6 6-6 6"/></svg>',
+        close: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M7 7l10 10M17 7L7 17"/></svg>',
+        share: '<svg viewBox="0 0 24 24" ' + STROKE + '><circle cx="7" cy="12" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 11l6-3M9 13l6 3"/></svg>',
+        copy: '<svg viewBox="0 0 24 24" ' + STROKE + '><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M6 15V5.5A1.5 1.5 0 0 1 7.5 4H15"/></svg>',
+        cards: '<svg viewBox="0 0 24 24" ' + STROKE + '><rect x="7" y="4" width="12" height="15" rx="1.5"/><path d="M5 7.5v12A1.5 1.5 0 0 0 6.5 21H16"/></svg>',
+        word: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M6 18l4.2-12h1.6L16 18M8 14h6"/></svg>',
+        pattern: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M4 8h6M14 8h6M4 16h16"/></svg>',
+        spark: '<svg viewBox="0 0 24 24" ' + STROKE + '><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>'
       };
 
       function ico(name) {
@@ -555,25 +605,11 @@
         return [ico(name), document.createTextNode(label)];
       }
 
-      function mascot(mood) {
+      function emptyMark() {
         var wrap = document.createElement("div");
         wrap.className = "hero";
         wrap.setAttribute("aria-hidden", "true");
-        var party = mood === "party";
-        wrap.innerHTML = '<svg viewBox="0 0 180 156">' +
-          '<ellipse cx="90" cy="146" rx="40" ry="7" fill="#064a30" opacity="0.2"/>' +
-          (party ? '<path fill="#ffe08a" d="M28 28l4 10 10 2-8 6 3 10-9-6-9 6 3-10-8-6 10-2 4-10z"/><path fill="#fff" d="M150 22l3 7 7 1-6 4 2 7-6-4-6 4 2-7-6-4 7-1 3-7z"/>' : '<circle cx="36" cy="40" r="6" fill="#ffe08a"/><circle cx="148" cy="48" r="4" fill="#fff"/>') +
-          '<circle cx="90" cy="78" r="48" fill="#fffaf3" stroke="#0b7a49" stroke-width="3"/>' +
-          '<path d="M90 34c16-18 34-6 26 8-14 4-26 0-26-8z" fill="#7dce63" stroke="#0b7a49" stroke-width="3"/>' +
-          (party
-            ? '<path d="M70 72c4 4 8 4 10 0M100 72c4 4 8 4 10 0" fill="none" stroke="#0b7a49" stroke-width="3" stroke-linecap="round"/>'
-            : '<circle cx="72" cy="74" r="6" fill="#0b7a49"/><circle cx="108" cy="74" r="6" fill="#0b7a49"/><circle cx="74" cy="72" r="2" fill="#fff"/><circle cx="110" cy="72" r="2" fill="#fff"/>') +
-          '<circle cx="58" cy="90" r="6" fill="#ffb7c5"/><circle cx="122" cy="90" r="6" fill="#ffb7c5"/>' +
-          '<path d="M74 98c8 12 24 12 32 0" fill="none" stroke="#0b7a49" stroke-width="3" stroke-linecap="round"/>' +
-          (party
-            ? '<path fill="#ffe08a" stroke="#0b7a49" stroke-width="2" d="M90 118l3 7 7 1-6 4 2 7-6-4-6 4 2-7-6-4 7-1 3-7z"/>'
-            : '<rect x="72" y="112" width="36" height="24" rx="6" fill="#ffe08a" stroke="#0b7a49" stroke-width="2"/><path d="M80 122h20M80 128h14" stroke="#0b7a49" stroke-width="2" stroke-linecap="round"/>') +
-          '</svg>';
+        wrap.innerHTML = '<svg class="empty-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="16" y="10" width="32" height="42" rx="3"/><path d="M24 24h16M24 32h12M24 40h8"/></svg>';
         return wrap;
       }
 
@@ -861,15 +897,49 @@
         }, kids);
       }
 
+      function statusBadge(status) {
+        var key = status || "new";
+        var icon = key === "mastered" ? "star" : key === "learning" ? "check" : "spark";
+        return h("span", { class: "badge " + key }, [ico(icon), STATUS[key] || "新卡片"]);
+      }
+
+      function synonymList(value) {
+        return L.parseSynonyms(value);
+      }
+
+      function synonymChips(list, removable) {
+        return h("div", { class: "syn-row" }, list.map(function (word) {
+          if (!removable) return h("span", { class: "syn-chip", lang: "en" }, word);
+          return h("span", { class: "syn-chip", lang: "en" }, [
+            word,
+            h("button", { type: "button", class: "syn-x", "aria-label": "移除 " + word, dataset: { action: "remove-synonym", text: word } }, "×")
+          ]);
+        }));
+      }
+
+      function suggestionHost(cardType, front, existing, cardId) {
+        return h("div", {
+          id: "suggest-box",
+          class: "stack",
+          dataset: {
+            cardType: cardType || "word",
+            front: front || "",
+            existing: JSON.stringify(synonymList(existing)),
+            cardId: cardId || ""
+          }
+        });
+      }
+
       function cardNode(card) {
         return h("article", { class: "item" }, [
           h("a", { class: "item-open", href: "#/edit/" + encodeURIComponent(card.id), "aria-label": "編輯 " + card.front }, [
             h("div", { class: "row-between" }, [
-              h("span", { class: "badge " + card.cardType }, TYPE[card.cardType] || "單字"),
-              h("span", { class: "badge " + (card.status || "new") }, STATUS[card.status] || "新卡片")
+              h("span", { class: "badge " + card.cardType }, [ico(card.cardType === "pattern" ? "pattern" : "word"), TYPE[card.cardType] || "單字"]),
+              statusBadge(card.status)
             ]),
             h("p", { class: "item-front", lang: "en" }, card.front),
             h("p", { class: "item-meaning" }, card.meaning),
+            synonymList(card.synonyms).length ? synonymChips(synonymList(card.synonyms).slice(0, 6), false) : null,
             h("p", { class: "item-example", lang: "en" }, card.example),
             h("p", { class: "meta" }, metaLine(card)),
             h("span", { class: "open-label" }, [ico("pencil"), " 編輯"])
@@ -908,7 +978,7 @@
         if (hint) parts.push(hint);
         if (!state.cards.length) {
           parts.push(h("section", { class: "stack-lg" }, [
-            mascot("hello"),
+            emptyMark(),
             h("h2", null, "還沒有字卡"),
             h("p", { class: "lead" }, "加一張今天想記的單字，或一段還沒用順的句型。資料只會留在這台手機。"),
             h("a", { class: "btn primary", href: "#/new" }, withIco("plus", "新增第一張")),
@@ -970,7 +1040,7 @@
       function formValues(existing) {
         if (state.draft && state.draft.forId === (existing ? existing.id : "new")) return state.draft.values;
         if (existing) return existing;
-        return { cardType: "word", front: "", meaning: "", example: "", partOfSpeech: "", note: "" };
+        return { cardType: "word", front: "", meaning: "", example: "", partOfSpeech: "", note: "", synonyms: [] };
       }
 
       function fieldError(name) {
@@ -1036,6 +1106,23 @@
             h("span", { class: "hint" }, "寫一句你自己用得上的話，比抄字典更容易記得。"),
             fieldError("example")
           ]),
+          h("div", { class: "field" }, [
+            h("span", null, "同義詞（選填）"),
+            synonymChips(synonymList(values.synonyms), true),
+            h("input", {
+              id: "synonym-entry",
+              type: "text",
+              placeholder: "輸入後按逗號或 Enter",
+              autocomplete: "off",
+              autocapitalize: "off",
+              spellcheck: "false",
+              lang: "en"
+            }),
+            h("input", { type: "hidden", id: "synonyms", name: "synonyms", value: JSON.stringify(synonymList(values.synonyms)) }),
+            h("span", { class: "hint" }, "多個同義詞可用逗號分開。"),
+            fieldError("synonyms"),
+            suggestionHost(values.cardType, values.front, values.synonyms, existing ? existing.id : "")
+          ]),
           h("label", { class: "field" }, [
             "詞性（選填）",
             h("input", { id: "partOfSpeech", name: "partOfSpeech", maxlength: "40", placeholder: "例如 形容詞", value: values.partOfSpeech || "" }),
@@ -1089,7 +1176,7 @@
           if (s.mastered) text += "，其中 " + s.mastered + " 次標成已掌握";
           text += "。";
         }
-        return h("section", { class: "panel stack" }, [mascot("party"), h("h2", null, "這輪複習完成"), h("p", null, text)]);
+        return h("section", { class: "panel stack" }, [emptyMark(), h("h2", null, "這輪複習完成"), h("p", null, text)]);
       }
 
       function renderSetup() {
@@ -1132,16 +1219,21 @@
           "aria-expanded": "false",
           dataset: { action: "flip" }
         }, [
-          h("span", { class: "badge " + card.cardType }, TYPE[card.cardType] || "單字"),
+          h("span", { class: "badge " + card.cardType }, [ico(card.cardType === "pattern" ? "pattern" : "word"), TYPE[card.cardType] || "單字"]),
           h("span", { class: "prompt", lang: "en" }, card.front),
           h("span", { class: "tap-hint" }, [ico("eye"), " 點一下看意思"])
         ]);
         var backKids = [
-          h("span", { class: "badge " + (card.status || "new") }, STATUS[card.status] || "新卡片"),
+          statusBadge(card.status),
           h("h2", { id: "meaning-reveal", class: "meaning-lg", tabindex: "-1" }, card.meaning),
           h("p", { class: "meta" }, "例句"),
           h("p", { class: "example", lang: "en" }, card.example)
         ];
+        if (synonymList(card.synonyms).length) {
+          backKids.push(h("p", { class: "meta" }, "同義詞"));
+          backKids.push(synonymChips(synonymList(card.synonyms), false));
+        }
+        backKids.push(suggestionHost(card.cardType, card.front, card.synonyms, card.id));
         if (card.partOfSpeech) backKids.push(h("p", { class: "meta" }, "詞性：" + card.partOfSpeech));
         if (card.note) backKids.push(h("p", { class: "meta" }, "備註：" + card.note));
         backKids.push(h("p", { class: "meta" }, metaLine(card)));
@@ -1236,6 +1328,146 @@
         ]);
       }
 
+      function currentFormSynonyms(extra) {
+        var hidden = document.getElementById("synonyms");
+        var list = hidden ? L.parseSynonyms(hidden.value) : [];
+        if (extra) list = list.concat(L.parseSynonyms(extra));
+        return L.parseSynonyms(list);
+      }
+
+      function rememberForm(extraSynonymText) {
+        var form = document.getElementById("card-form");
+        if (!form) return;
+        var data = new FormData(form);
+        var info = route();
+        state.draft = {
+          forId: info.id || "new",
+          values: {
+            cardType: data.get("cardType") || "word",
+            front: data.get("front") || "",
+            meaning: data.get("meaning") || "",
+            example: data.get("example") || "",
+            partOfSpeech: data.get("partOfSpeech") || "",
+            note: data.get("note") || "",
+            synonyms: currentFormSynonyms(extraSynonymText)
+          }
+        };
+      }
+
+      function commitSynonymEntry() {
+        var entry = document.getElementById("synonym-entry");
+        if (!entry || !String(entry.value || "").trim()) return;
+        rememberForm(entry.value);
+        render();
+        var again = document.getElementById("synonym-entry");
+        if (again) again.focus();
+      }
+
+      function paintSuggestions(box, items, offline, cardType) {
+        var title = cardType === "pattern" ? "推薦的相關句型" : "推薦的類似詞";
+        var kids = [h("p", { class: "hint" }, title)];
+        if (offline && cardType !== "pattern") {
+          kids.push(h("p", { class: "fine" }, "目前離線，暫時沒有推薦。"));
+        } else if (!items.length) {
+          kids.push(h("p", { class: "fine" }, cardType === "pattern" ? "沒有對上的句型。" : "沒有找到類似詞。"));
+        } else {
+          var row = h("div", { class: "syn-row" });
+          items.forEach(function (text) {
+            row.appendChild(h("span", { class: "suggest-line" }, [
+              h("button", { type: "button", class: "suggest-chip", lang: "en", dataset: { action: "add-suggestion", text: text } }, text),
+              h("button", { type: "button", class: "suggest-new", dataset: { action: "card-from-suggestion", text: text, cardType: cardType } }, "新卡")
+            ]));
+          });
+          kids.push(row);
+        }
+        box.replaceChildren();
+        kids.forEach(function (node) { box.appendChild(node); });
+      }
+
+      function refreshSuggestions() {
+        var box = document.getElementById("suggest-box");
+        if (!box) return;
+        var frontField = document.getElementById("front");
+        var cardType = box.dataset.cardType || "word";
+        var front = frontField ? String(frontField.value || "").trim() : (box.dataset.front || "");
+        var existing = box.dataset.existing || "[]";
+        if (frontField) {
+          var picked = document.querySelector('input[name="cardType"]:checked');
+          cardType = picked ? picked.value : cardType;
+          existing = JSON.stringify(currentFormSynonyms());
+        }
+        if (!front) {
+          box.replaceChildren();
+          return;
+        }
+        if (cardType === "pattern") {
+          paintSuggestions(box, L.suggestPatterns(front, L.parseSynonyms(existing)), false, "pattern");
+          return;
+        }
+        if (!navigator.onLine) {
+          paintSuggestions(box, [], true, "word");
+          return;
+        }
+        state.suggestSeq = (state.suggestSeq || 0) + 1;
+        var seq = state.suggestSeq;
+        box.dataset.seq = String(seq);
+        L.fetchWordSuggestions(front, L.parseSynonyms(existing)).then(function (result) {
+          var live = document.getElementById("suggest-box");
+          if (!live || live.dataset.seq !== String(seq)) return;
+          paintSuggestions(live, result.items || [], !!result.offline, "word");
+        });
+      }
+
+      async function addSuggestion(text) {
+        if (document.getElementById("card-form")) {
+          rememberForm(text);
+          render();
+          return;
+        }
+        var box = document.getElementById("suggest-box");
+        var cardId = box && box.dataset.cardId;
+        var card = cardId ? findCard(cardId) : null;
+        if (!card) return;
+        var updated = {};
+        Object.keys(card).forEach(function (key) { updated[key] = card[key]; });
+        updated.synonyms = L.parseSynonyms((card.synonyms || []).concat([text]));
+        updated.updatedAt = new Date().toISOString();
+        var ok = await commit(upsert(state.cards, updated), "已加入同義詞");
+        if (!ok) return;
+        if (state.review) state.review.flipped = true;
+        render();
+      }
+
+      function cardFromSuggestion(text, cardType) {
+        state.keepDraft = true;
+        state.draft = {
+          forId: "new",
+          values: {
+            cardType: cardType === "pattern" ? "pattern" : "word",
+            front: text,
+            meaning: "",
+            example: "",
+            partOfSpeech: "",
+            note: "",
+            synonyms: []
+          }
+        };
+        if (route().name === "review") {
+          try { sessionStorage.setItem(RETURN_KEY, "#/review"); } catch (err) {}
+        }
+        if ((location.hash || "#/") === "#/new") render();
+        else location.hash = "#/new";
+      }
+
+      function removeSynonym(text) {
+        rememberForm();
+        if (!state.draft) return;
+        state.draft.values.synonyms = L.parseSynonyms(state.draft.values.synonyms).filter(function (item) {
+          return item.toLowerCase() !== String(text).toLowerCase();
+        });
+        render();
+      }
+
       function render() {
         if (!state.ready) {
           main.replaceChildren(h("p", { class: "loading" }, "正在讀取這台裝置上的字卡…"));
@@ -1255,6 +1487,7 @@
         syncChrome();
         main.replaceChildren(view);
         if (r.name === "browse" && state.cards.length) paintList();
+        refreshSuggestions();
         if (r.name === "backup" && state.exportJson) {
           var box = main.querySelector(".export-box");
           if (box) box.value = state.exportJson;
@@ -1352,7 +1585,8 @@
           meaning: data.get("meaning"),
           example: data.get("example"),
           partOfSpeech: data.get("partOfSpeech"),
-          note: data.get("note")
+          note: data.get("note"),
+          synonyms: currentFormSynonyms((document.getElementById("synonym-entry") || {}).value)
         };
         var checked = L.validateInput(input);
         var current = route();
@@ -1376,6 +1610,7 @@
             example: checked.value.example,
             partOfSpeech: checked.value.partOfSpeech,
             note: checked.value.note,
+            synonyms: checked.value.synonyms,
             status: existing.status,
             reviewCount: existing.reviewCount || 0,
             lastReviewedAt: existing.lastReviewedAt || null,
@@ -1391,6 +1626,7 @@
             example: checked.value.example,
             partOfSpeech: checked.value.partOfSpeech,
             note: checked.value.note,
+            synonyms: checked.value.synonyms,
             status: "new",
             reviewCount: 0,
             lastReviewedAt: null,
@@ -1440,7 +1676,6 @@
         if (!card) return;
         var root = document.getElementById("modal");
         var dialog = h("div", { class: "dialog stack", role: "dialog", "aria-modal": "true", "aria-labelledby": "delete-title" }, [
-          mascot("hello"),
           h("h2", { id: "delete-title", tabindex: "-1" }, "刪除這張卡片？"),
           h("p", null, "「" + card.front + "」會從這台手機移除。"),
           h("button", { type: "button", class: "btn danger", dataset: { action: "confirm-delete", cardId: id } }, withIco("trash", "刪除")),
@@ -1625,6 +1860,9 @@
         if (action === "ask-delete") { askDelete(el.dataset.cardId); return; }
         if (action === "confirm-delete") { confirmDelete(el.dataset.cardId); return; }
         if (action === "cancel") { leaveForm(); return; }
+        if (action === "remove-synonym") { removeSynonym(el.dataset.text); return; }
+        if (action === "add-suggestion") { addSuggestion(el.dataset.text); return; }
+        if (action === "card-from-suggestion") { cardFromSuggestion(el.dataset.text, el.dataset.cardType); return; }
         if (action === "pos") {
           var input = document.getElementById("partOfSpeech");
           if (input) { input.value = el.dataset.pos; input.focus(); }
@@ -1688,6 +1926,9 @@
           if (front && !front.value) {
             front.placeholder = event.target.value === "pattern" ? "例如 the more …, the more …" : "例如 reluctant";
           }
+          var suggest = document.getElementById("suggest-box");
+          if (suggest) suggest.dataset.cardType = event.target.value;
+          refreshSuggestions();
         }
         if (event.target.name === "scope") updateScopeHint();
         if (event.target.id === "import-file") {
@@ -1739,6 +1980,13 @@
           saveFilters();
           paintList();
         }
+        if (event.target.id === "synonym-entry" && /[,，]/.test(event.target.value)) {
+          commitSynonymEntry();
+        }
+        if (event.target.id === "front") {
+          clearTimeout(state.suggestTimer);
+          state.suggestTimer = setTimeout(refreshSuggestions, 350);
+        }
       });
       document.body.addEventListener("focusin", function (event) {
         if (event.target.matches && event.target.matches("input, textarea")) {
@@ -1752,6 +2000,11 @@
         }
       });
       document.addEventListener("keydown", function (event) {
+        if (event.target.id === "synonym-entry" && (event.key === "Enter" || event.key === "," || event.key === "，")) {
+          event.preventDefault();
+          commitSynonymEntry();
+          return;
+        }
         if (event.key === "Escape") closeModal();
         var flipTarget = event.target.closest && event.target.closest("[data-action='flip']");
         if (flipTarget && (event.key === "Enter" || event.key === " ")) {
@@ -1771,12 +2024,15 @@
           try { sessionStorage.removeItem(RETURN_KEY); } catch (err) {}
         }
         closeModal();
-        state.formErrors = null;
-        state.draft = null;
+        if (!state.keepDraft) {
+          state.formErrors = null;
+          state.draft = null;
+        }
+        state.keepDraft = false;
         render();
       });
-      window.addEventListener("online", syncBanners);
-      window.addEventListener("offline", syncBanners);
+      window.addEventListener("online", function () { syncBanners(); refreshSuggestions(); });
+      window.addEventListener("offline", function () { syncBanners(); refreshSuggestions(); });
       function syncKeyboardOffset() {
         var vv = window.visualViewport;
         if (!vv) return;

@@ -13,7 +13,9 @@
     example: 800,
     partOfSpeech: 40,
     note: 800,
+    synonym: 60,
   };
+  var MAX_SYNONYMS = 12;
   var MAX_IMPORT = 5000;
 
   var SAMPLES = [
@@ -25,6 +27,7 @@
       example: "She was reluctant to admit the sentence was confusing.",
       partOfSpeech: "形容詞",
       note: "比 unwilling 稍正式，口語也很常見。",
+      synonyms: ["unwilling", "hesitant"],
     },
     {
       id: "sample-glimpse",
@@ -143,6 +146,41 @@
     return new Date().toISOString();
   }
 
+  function parseSynonyms(value) {
+    var source = value;
+    if (typeof source === "string") {
+      var trimmed = source.trim();
+      if (trimmed.charAt(0) === "[") {
+        try { source = JSON.parse(trimmed); } catch (err) { source = trimmed; }
+      }
+    }
+    var parts = [];
+    if (Array.isArray(source)) {
+      source.forEach(function (item) {
+        String(item == null ? "" : item).split(/[,，;；、]/).forEach(function (bit) { parts.push(bit); });
+      });
+    } else if (source != null && String(source).trim()) {
+      String(source).split(/[,，;；、]/).forEach(function (bit) { parts.push(bit); });
+    }
+    var seen = {};
+    var out = [];
+    parts.forEach(function (bit) {
+      var text = String(bit).trim().replace(/\s+/g, " ");
+      if (!text) return;
+      var key = text.toLowerCase();
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push(text);
+    });
+    return out;
+  }
+
+  function synonymsForStorage(value) {
+    return parseSynonyms(value).filter(function (item) {
+      return item.length <= LIMITS.synonym;
+    }).slice(0, MAX_SYNONYMS);
+  }
+
   function validateInput(input) {
     input = input || {};
     var errors = {};
@@ -161,6 +199,11 @@
     else if (example.length > LIMITS.example) errors.example = "請少於 800 個字";
     if (partOfSpeech.length > LIMITS.partOfSpeech) errors.partOfSpeech = "詞性請少於 40 個字";
     if (note.length > LIMITS.note) errors.note = "備註請少於 800 個字";
+    var synonyms = parseSynonyms(input.synonyms);
+    if (synonyms.length > MAX_SYNONYMS) errors.synonyms = "同義詞最多 12 個";
+    synonyms.forEach(function (item) {
+      if (item.length > LIMITS.synonym) errors.synonyms = "每個同義詞請少於 60 個字";
+    });
     return {
       ok: Object.keys(errors).length === 0,
       errors: errors,
@@ -171,6 +214,7 @@
         example: example,
         partOfSpeech: partOfSpeech,
         note: note,
+        synonyms: synonyms,
       },
     };
   }
@@ -184,6 +228,7 @@
       example: card.example,
       partOfSpeech: card.partOfSpeech || "",
       note: card.note || "",
+      synonyms: synonymsForStorage(card.synonyms),
       reviewCount: (card.reviewCount || 0) + 1,
       lastReviewedAt: now,
       status: card.status === "mastered" ? "mastered" : "learning",
@@ -208,6 +253,7 @@
       example: card.example,
       partOfSpeech: card.partOfSpeech || "",
       note: card.note || "",
+      synonyms: synonymsForStorage(card.synonyms),
       reviewCount: reviewCount,
       lastReviewedAt: card.lastReviewedAt || null,
       status: reviewCount > 0 ? "learning" : "new",
@@ -230,6 +276,7 @@
       }
       if (!q) return true;
       var hay = [card.front, card.meaning, card.example, card.note, card.partOfSpeech]
+        .concat(parseSynonyms(card.synonyms))
         .join("\n")
         .toLowerCase();
       return hay.indexOf(q) !== -1;
@@ -295,6 +342,7 @@ function sortCards(cards) {
       example: checked.value.example,
       partOfSpeech: checked.value.partOfSpeech,
       note: checked.value.note,
+      synonyms: checked.value.synonyms || [],
       status: "new",
       reviewCount: 0,
       lastReviewedAt: null,
@@ -314,6 +362,7 @@ function sortCards(cards) {
         example: sample.example,
         partOfSpeech: sample.partOfSpeech,
         note: sample.note,
+        synonyms: synonymsForStorage(sample.synonyms),
         status: "new",
         reviewCount: 0,
         lastReviewedAt: null,
@@ -359,6 +408,7 @@ function sortCards(cards) {
       example: raw.example,
       partOfSpeech: raw.partOfSpeech,
       note: raw.note,
+      synonyms: synonymsForStorage(raw.synonyms),
     });
     if (!checked.ok) return null;
     var status = raw.status === "learning" || raw.status === "mastered" || raw.status === "new" ? raw.status : "new";
@@ -376,6 +426,7 @@ function sortCards(cards) {
       example: checked.value.example,
       partOfSpeech: checked.value.partOfSpeech,
       note: checked.value.note,
+      synonyms: synonymsForStorage(raw.synonyms),
       status: status,
       reviewCount: reviewCount,
       lastReviewedAt: isIsoLike(raw.lastReviewedAt) ? raw.lastReviewedAt : null,
@@ -430,6 +481,7 @@ function sortCards(cards) {
           example: card.example,
           partOfSpeech: card.partOfSpeech || "",
           note: card.note || "",
+          synonyms: synonymsForStorage(card.synonyms),
           status: card.status,
           reviewCount: card.reviewCount || 0,
           lastReviewedAt: card.lastReviewedAt || null,
@@ -438,6 +490,93 @@ function sortCards(cards) {
         };
       }),
     };
+  }
+
+  var PATTERN_GROUPS = [
+    { id: "opinion", label: "表達看法", patterns: ["I think …", "In my opinion, …", "I believe that …", "It seems to me that …", "From my point of view, …"] },
+    { id: "suggestion", label: "提出建議", patterns: ["You should …", "Why don't you …?", "How about …?", "I suggest that …", "It might be better to …"] },
+    { id: "contrast", label: "對比轉折", patterns: ["although …", "even though …", "however, …", "on the other hand, …", "not only … but also …", "would rather … than …"] },
+    { id: "cause", label: "因果", patterns: ["because …", "so … that …", "therefore, …", "as a result, …", "the more …, the more …", "due to …"] },
+    { id: "request", label: "請求", patterns: ["Could you …?", "Would you mind …?", "I was wondering if …", "Please …", "Do you think you could …?"] },
+  ];
+  var TOKEN_STOP = { the: 1, and: 1, for: 1, that: 1, with: 1, you: 1 };
+
+  function patternTokens(text) {
+    return String(text || "").toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(function (word) {
+      return word.length > 1 && !TOKEN_STOP[word];
+    });
+  }
+
+  function suggestPatterns(front, existing) {
+    var mine = patternTokens(front);
+    var best = null;
+    var bestScore = 0;
+    PATTERN_GROUPS.forEach(function (group) {
+      var score = 0;
+      group.patterns.forEach(function (pattern) {
+        var overlap = 0;
+        patternTokens(pattern).forEach(function (token) {
+          if (mine.indexOf(token) !== -1) overlap += 1;
+        });
+        score += overlap;
+      });
+      if (score > bestScore) {
+        bestScore = score;
+        best = group;
+      }
+    });
+    if (!best || bestScore < 1) return [];
+    var skip = {};
+    synonymsForStorage(existing).concat([front]).forEach(function (item) {
+      skip[String(item || "").toLowerCase().replace(/\s+/g, " ").trim()] = true;
+    });
+    return best.patterns.filter(function (pattern) {
+      return !skip[pattern.toLowerCase().replace(/\s+/g, " ").trim()];
+    }).slice(0, 6);
+  }
+
+  function mergeWordSuggestions(synList, mlList, query, existing) {
+    var skip = {};
+    synonymsForStorage(existing).concat([query]).forEach(function (item) {
+      skip[String(item || "").trim().toLowerCase()] = true;
+    });
+    var out = [];
+    function take(list) {
+      if (!Array.isArray(list)) return;
+      list.forEach(function (item) {
+        var word = item && item.word != null ? String(item.word).trim() : "";
+        if (!word || word.length > LIMITS.synonym) return;
+        var key = word.toLowerCase();
+        if (skip[key]) return;
+        skip[key] = true;
+        out.push(word);
+      });
+    }
+    take(synList);
+    take(mlList);
+    return out.slice(0, 8);
+  }
+
+  function fetchWordSuggestions(word, existing, fetchImpl) {
+    var fetcher = fetchImpl || (typeof fetch === "function" ? fetch : null);
+    var query = String(word || "").trim();
+    if (!query || !fetcher) return Promise.resolve({ offline: true, items: [] });
+    var encoded = encodeURIComponent(query);
+    var bust = "&_=" + Date.now();
+    function read(url) {
+      return fetcher(url, { cache: "no-store", mode: "cors" }).then(function (response) {
+        if (!response || !response.ok) throw new Error("suggest");
+        return response.json();
+      });
+    }
+    return Promise.all([
+      read("https://api.datamuse.com/words?rel_syn=" + encoded + "&max=8" + bust),
+      read("https://api.datamuse.com/words?ml=" + encoded + "&max=8" + bust),
+    ]).then(function (pair) {
+      return { offline: false, items: mergeWordSuggestions(pair[0], pair[1], query, existing) };
+    }).catch(function () {
+      return { offline: true, items: [] };
+    });
   }
 
   return {
@@ -459,5 +598,9 @@ function sortCards(cards) {
     mergeById: mergeById,
     normalizeImport: normalizeImport,
     exportPayload: exportPayload,
+    parseSynonyms: parseSynonyms,
+    suggestPatterns: suggestPatterns,
+    mergeWordSuggestions: mergeWordSuggestions,
+    fetchWordSuggestions: fetchWordSuggestions,
   };
 });
